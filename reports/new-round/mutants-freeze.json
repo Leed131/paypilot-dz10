@@ -1,0 +1,19 @@
+{
+  "kind": "l11_new_round_mutants_frozen_before_generation",
+  "baseline_commit": "0a5283e21b6e20ca91627522170cf51af9eeed72",
+  "kit_head": "d6c471a79e3bb4da33756c6e1026d3366f98faf5",
+  "mutants_sha256": "32b299268b8c4ed21dd34765c7c58c07a83fa3463663f7b489590f89af6730b3",
+  "mutants_count": 12,
+  "class_counts": {
+    "значення тіру": 3,
+    "межа EUR 1 000": 3,
+    "арифметика": 3,
+    "форма результату": 3
+  },
+  "list_provenance": "Unchanged AI-assisted mutant list reused from the previous pilot; A-01 originates in the official example.",
+  "prior_results_known": true,
+  "independent_blind_baseline": false,
+  "no_mutation_measurement_performed_by_preparation": true,
+  "validation": "Exactly one source match and valid Python syntax for each replacement; no tests or mutants executed.",
+  "list_change_policy": "Do not change this list after this freeze or after generation or the first mutation measurement."
+}
