@@ -1,0 +1,38 @@
+{
+  "kind": "l11_new_round_pre_generation_inputs",
+  "baseline_commit": "0a5283e21b6e20ca91627522170cf51af9eeed72",
+  "mutants_freeze_commit": "c2850d4b18789c8d60b2aa89827315c15a0601b4",
+  "kit_head": "d6c471a79e3bb4da33756c6e1026d3366f98faf5",
+  "origin": "https://github.com/Leed131/paypilot-dz10.git",
+  "manual_python_sha256": {
+    "tests/manual/test_fx_manual.py": "728ba77b0c4ea4c05cdd8bc6102bddcf2f112c0532d11bdfbf6e769e7be480f1"
+  },
+  "mutants_sha256": "32b299268b8c4ed21dd34765c7c58c07a83fa3463663f7b489590f89af6730b3",
+  "criteria_sha256": "eba3b925342960f6df6ba09a128f00771ddf500d1719328c417c42be80f57bb8",
+  "prompt_sha256": "c7092077d5b19799734408a48cceef060239e8b3a793e6440f9fbb32773fe166",
+  "criteria_count": 6,
+  "criteria_order": [
+    "Oracle",
+    "Assertion strength",
+    "Boundary",
+    "Independence",
+    "Name",
+    "Novelty"
+  ],
+  "prompt_kind": "Mandatory weak course prompt, exact one-line wording; no stronger prompt added.",
+  "criteria_provenance": "Reused prior-pilot rubric, fixed before this new generation; prior exposure disclosed.",
+  "writing_assistance_participant_declared": "зробила по шаблону",
+  "additional_known_teaching_assistance": "This chat explained generic test syntax and structure using an addition example; no FX test functions or expected FX values were supplied during the new timed writing interval.",
+  "writing_assistance_participant_clarification": "Сама написала тести після пояснення структури",
+  "clarification_policy": "Preserve the original template declaration in the baseline summary and timer; record the later participant clarification here without independently verifying authorship.",
+  "authorship_verification": "Participant declaration only; no independent authorship claim.",
+  "elapsed_writing_minutes_recorded": 43.63303158283234,
+  "breaks_minutes_participant_reported": 20.0,
+  "elapsed_time_policy": "Preserve the full measured timer interval; breaks are self-reported separately, not silently subtracted.",
+  "prior_ai_exposure": true,
+  "independent_blind_baseline": false,
+  "model_calls_by_this_helper": 0,
+  "measurement_runs_by_this_helper": 0,
+  "push_performed_by_this_helper": false,
+  "protected_settings_sha256": "5c02b6c508e896ea25d9c96a5c395d037b931cf7a9e8e29662e22257a6b79cc4"
+}
