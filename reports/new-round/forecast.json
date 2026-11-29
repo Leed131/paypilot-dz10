@@ -1,0 +1,14 @@
+{
+  "recorded_at": {
+    "utc": "2026-11-29T14:32:07.925284+00:00",
+    "local": "2026-11-29T15:32:07.925284+01:00",
+    "epoch_seconds": 1795962727.925284,
+    "monotonic_seconds": 2311.511506333
+  },
+  "source": "participant terminal responses before current writing and generation",
+  "prior_ai_exposure": true,
+  "manual_kills": 5,
+  "generated_kills": 5,
+  "manual_weak_class": "арифметика",
+  "generated_weak_class": "значення тіру"
+}
