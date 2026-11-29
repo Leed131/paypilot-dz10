@@ -1,0 +1,82 @@
+{
+  "status": "green_original",
+  "functions": [
+    {
+      "file": "tests/manual/test_fx_manual.py",
+      "name": "test_tier3_exchange_within_5000_eur_allowance_has_no_commission"
+    },
+    {
+      "file": "tests/manual/test_fx_manual.py",
+      "name": "test_tier1_over_allowance_charges_1_5_pct_on_whole_amount"
+    },
+    {
+      "file": "tests/manual/test_fx_manual.py",
+      "name": "test_tier2_over_allowance_charges_0_9_pct_on_whole_amount"
+    },
+    {
+      "file": "tests/manual/test_fx_manual.py",
+      "name": "test_tier2_exactly_at_1000_eur_allowance_is_still_free"
+    },
+    {
+      "file": "tests/manual/test_fx_manual.py",
+      "name": "test_tier2_allowance_used_up_next_exchange_is_charged"
+    },
+    {
+      "file": "tests/manual/test_fx_manual.py",
+      "name": "test_cross_rate_chf_to_pln_goes_through_eur"
+    }
+  ],
+  "cases": 6,
+  "writing_assistance": "зробила по шаблону",
+  "authorship_verification": "participant declaration only",
+  "independent_blind_baseline": false,
+  "prior_ai_exposure": true,
+  "command": [
+    "docker",
+    "compose",
+    "run",
+    "--rm",
+    "-T",
+    "kit",
+    "python",
+    "-m",
+    "pytest",
+    "tests/manual",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=reports/new-round/baseline-original.xml"
+  ],
+  "exit_code": 0,
+  "test_sha256": {
+    "tests/manual/test_fx_manual.py": "728ba77b0c4ea4c05cdd8bc6102bddcf2f112c0532d11bdfbf6e769e7be480f1"
+  },
+  "timer": {
+    "status": "finished",
+    "method": "automatic host UTC/local wall clock plus monotonic readings",
+    "start": {
+      "utc": "2026-11-29T14:32:08.048777+00:00",
+      "local": "2026-11-29T15:32:08.048777+01:00",
+      "epoch_seconds": 1795962728.048777,
+      "monotonic_seconds": 2311.633356541
+    },
+    "finish": {
+      "utc": "2026-11-29T15:15:46.030672+00:00",
+      "local": "2026-11-29T16:15:46.030672+01:00",
+      "epoch_seconds": 1795965346.030672,
+      "monotonic_seconds": 29.275738333
+    },
+    "elapsed_minutes": 43.63303158283234,
+    "breaks": "not yet reported",
+    "includes": "manual writing, reading requirements, local fixes and original-module pytest run",
+    "prior_ai_exposure": true,
+    "test_functions_at_start": 0,
+    "elapsed_monotonic_seconds": -2282.357618208,
+    "breaks_minutes_participant_reported": 20.0,
+    "writing_assistance": "зробила по шаблону"
+  },
+  "baseline_commit": "0a5283e21b6e20ca91627522170cf51af9eeed72",
+  "baseline_committed_at": "2026-11-29T16:15:46+01:00",
+  "commit_clock_resolution_seconds": 1,
+  "timer_finish_within_commit_tolerance": true
+}
