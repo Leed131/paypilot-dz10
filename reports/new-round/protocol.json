@@ -1,0 +1,19 @@
+{
+  "kind": "l11_new_round_after_disclosed_prior_ai_exposure",
+  "kit_head": "d6c471a79e3bb4da33756c6e1026d3366f98faf5",
+  "created_at": {
+    "utc": "2026-11-29T13:50:24.034018+00:00",
+    "local": "2026-11-29T14:50:24.034018+01:00",
+    "epoch_seconds": 1795960224.034018,
+    "monotonic_seconds": 1.190336583
+  },
+  "participant": "Лідія",
+  "target_repository": "https://github.com/Leed131/paypilot-dz10.git",
+  "prior_ai_exposure": true,
+  "independent_blind_baseline": false,
+  "current_writing_assistance": "not yet measured",
+  "ai_assistance": "Setup, timer automation and report formatting only; no test functions supplied.",
+  "previous_project": "Separate prior assisted pilot; unchanged by this helper.",
+  "status": "prepared_before_manual_writing",
+  "model_calls_during_setup": 0
+}
