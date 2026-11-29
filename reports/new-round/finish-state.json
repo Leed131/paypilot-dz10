@@ -1,0 +1,26 @@
+{
+  "status": "installed_final_documents",
+  "installed_at": "2026-11-29T18:12:27.998692+00:00",
+  "source_head": "bae7b04ab172ecdcbd8890705b519cc52f284039",
+  "baseline_commit": "0a5283e21b6e20ca91627522170cf51af9eeed72",
+  "generated_sha256": "c16d65d160ec625c7dae8b904a8b358d12b82796341ab35f763e09370c19433f",
+  "payload_sha256": {
+    "ai-adoption-impact-report.md": "65f796de27c931fe8633a476dc4464d86e1420443fe1800b0b36f7a2e17d37cd",
+    "reports/new-round/generation-review.md": "0fd9fc1d96f478d8df18068b6557758926285ae6887837943765ea8c758a4f6e",
+    "reports/new-round/confirmed-review.json": "e77243b4ee65459196ac716802426debe709a1725f33bd96e58929f0ff6547a4"
+  },
+  "backup_directory": "/Users/mois/Downloads/l11-finish-backups/20261129T181227996586Z",
+  "model_calls": 0,
+  "mutation_runs": 0,
+  "push_performed": false,
+  "new_independent_human_review_claimed": false,
+  "authorization": "Participant instructed completion with already supplied and rechecked answers; no repeated per-test questions.",
+  "review_provenance": "2 explicit current decisions; 21 historical participant verdicts reused at participant direction, with disclosed AI technical adaptation. Unknown current human time remains unknown.",
+  "review_time_complete": false,
+  "rewrite_time_complete": false,
+  "submission_ready": false,
+  "pending": [
+    "Public push and verification from a fresh clone of the own remote; final check evidence is not committed.",
+    "Human review or rewrite time is not fully measured; preserve this limitation."
+  ]
+}
