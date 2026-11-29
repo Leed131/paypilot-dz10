@@ -1,0 +1,47 @@
+{
+  "started_at": "2026-11-29T15:49:25.562113+00:00",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "packages": {
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "coverage": "7.17.5"
+  },
+  "suites": {
+    "manual": {
+      "command": [
+        "/usr/local/bin/python",
+        "-m",
+        "pytest",
+        "tests/manual",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--cov=app.engines.fx",
+        "--cov-report=term-missing",
+        "--cov-report=json:reports/new-round/manual-coverage.json",
+        "--junitxml=reports/new-round/manual-original.xml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.5790968337096274
+    },
+    "generated": {
+      "command": [
+        "/usr/local/bin/python",
+        "-m",
+        "pytest",
+        "tests/generated",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--cov=app.engines.fx",
+        "--cov-report=term-missing",
+        "--cov-report=json:reports/new-round/generated-coverage.json",
+        "--junitxml=reports/new-round/generated-original.xml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.5954028749838471
+    }
+  },
+  "finished_at": "2026-11-29T15:49:26.741725+00:00"
+}

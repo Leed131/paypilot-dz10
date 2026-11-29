@@ -1,0 +1,28 @@
+=== manual ===
+......                                                                   [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                Stmts   Miss  Cover   Missing
+-------------------------------------------------
+app/engines/fx.py      45     12    73%   23, 30, 40, 50-53, 67-71
+-------------------------------------------------
+TOTAL                  45     12    73%
+Coverage JSON written to file reports/new-round/manual-coverage.json
+6 passed in 0.07s
+
+=== generated ===
+..........................                                               [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                Stmts   Miss  Cover   Missing
+-------------------------------------------------
+app/engines/fx.py      45      0   100%
+-------------------------------------------------
+TOTAL                  45      0   100%
+Coverage JSON written to file reports/new-round/generated-coverage.json
+26 passed in 0.11s
+
+ Container paypilot-dz10-kit-run-5691f572e9b6 Creating 
+ Container paypilot-dz10-kit-run-5691f572e9b6 Created 

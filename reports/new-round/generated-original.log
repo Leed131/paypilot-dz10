@@ -1,0 +1,11 @@
+..........................                                               [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                Stmts   Miss  Cover   Missing
+-------------------------------------------------
+app/engines/fx.py      45      0   100%
+-------------------------------------------------
+TOTAL                  45      0   100%
+Coverage JSON written to file reports/new-round/generated-coverage.json
+26 passed in 0.11s
