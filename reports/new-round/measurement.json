@@ -1,0 +1,76 @@
+{
+  "status": "completed",
+  "started_at": "2026-11-29T17:16:26.145019+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+    "packages": {
+      "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
+      "coverage": "7.17.5"
+    }
+  },
+  "environment_kind": "participant native Docker",
+  "mutants_sha256": "32b299268b8c4ed21dd34765c7c58c07a83fa3463663f7b489590f89af6730b3",
+  "source_head": "72ce43701df28da8379de97b8d3eabe9c1825ea2",
+  "review_confirmed_count_at_measurement": 0,
+  "review_status_at_measurement": "in_progress",
+  "review_order_disclosure": "Technical mutation measurements occurred before final participant confirmation of all 23 current review records; later review is not blind to these scores.",
+  "mutation_reports": {
+    "manual": "reports/mutants-manual-20261129-171626Z.json",
+    "generated": "reports/mutants-generated-20261129-171632Z.json",
+    "all": "reports/mutants-all-20261129-171637Z.json"
+  },
+  "mutation_runs": {
+    "manual": {
+      "command": [
+        "/usr/local/bin/python",
+        "tools/run_mutants.py",
+        "--set",
+        "manual"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.56760083604604
+    },
+    "generated": {
+      "command": [
+        "/usr/local/bin/python",
+        "tools/run_mutants.py",
+        "--set",
+        "generated"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.666726668830961
+    },
+    "all": {
+      "command": [
+        "/usr/local/bin/python",
+        "tools/run_mutants.py",
+        "--set",
+        "all"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.7627542107366025
+    }
+  },
+  "rewritten_validation": {
+    "command": [
+      "/usr/local/bin/python",
+      "-m",
+      "pytest",
+      "tests/rewritten/test_fx_rewritten.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=reports/new-round/reused-original.xml"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 0.4195281248539686,
+    "cases": 8,
+    "failed_or_skipped": false
+  },
+  "model_calls": 0,
+  "human_minutes_assigned_by_measurement": null,
+  "combined_set_definition": "The unchanged official all set contains tests/manual and tests/generated only. Reused rewrites are validated separately.",
+  "finished_at": "2026-11-29T17:16:43.575995+00:00"
+}

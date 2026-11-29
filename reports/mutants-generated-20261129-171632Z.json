@@ -1,0 +1,115 @@
+{
+  "set": "generated",
+  "paths": [
+    "tests/generated"
+  ],
+  "started_at": "2026-11-29T17:16:32.319550+00:00",
+  "mutants_file": "mutants.toml",
+  "mutants_git": {
+    "committed_at": "2026-11-29T16:25:37+01:00",
+    "commit": "c2850d4",
+    "uncommitted": false,
+    "head": "72ce437"
+  },
+  "killed": 8,
+  "total": 12,
+  "mutation_score": 0.6667,
+  "by_class": {
+    "значення тіру": {
+      "total": 3,
+      "killed": 0
+    },
+    "межа EUR 1 000": {
+      "total": 3,
+      "killed": 2
+    },
+    "арифметика": {
+      "total": 3,
+      "killed": 3
+    },
+    "форма результату": {
+      "total": 3,
+      "killed": 3
+    }
+  },
+  "survived": [
+    "A-01",
+    "A-02",
+    "A-03",
+    "B-02"
+  ],
+  "rows": [
+    {
+      "id": "A-01",
+      "class": "значення тіру",
+      "description": "клієнт tier2 платить 1.5 % замість 0.9 % (наслідок як у дефекту D20)",
+      "killed": false
+    },
+    {
+      "id": "A-02",
+      "class": "значення тіру",
+      "description": "клієнт tier1 отримує спред tier2: 0.9 % замість 1.5 %",
+      "killed": false
+    },
+    {
+      "id": "A-03",
+      "class": "значення тіру",
+      "description": "клієнт tier3 платить 0.9 % замість 0.5 %",
+      "killed": false
+    },
+    {
+      "id": "B-01",
+      "class": "межа EUR 1 000",
+      "description": "рівність ліміту перестає бути безкоштовною, зокрема рівно EUR 1 000 у tier2",
+      "killed": true
+    },
+    {
+      "id": "B-02",
+      "class": "межа EUR 1 000",
+      "description": "безкоштовна межа tier2 помилково зсунута з EUR 1 000 до EUR 1 001",
+      "killed": false
+    },
+    {
+      "id": "B-03",
+      "class": "межа EUR 1 000",
+      "description": "вже використаний місячний ліміт ігнорується при перетині EUR 1 000 у tier2",
+      "killed": true
+    },
+    {
+      "id": "C-01",
+      "class": "арифметика",
+      "description": "напрямок валютного курсу перевернуто",
+      "killed": true
+    },
+    {
+      "id": "C-02",
+      "class": "арифметика",
+      "description": "звичайний спред стягується у десять разів меншим через неправильний дільник",
+      "killed": true
+    },
+    {
+      "id": "C-03",
+      "class": "арифметика",
+      "description": "спред додається до виплати замість віднімання",
+      "killed": true
+    },
+    {
+      "id": "D-01",
+      "class": "форма результату",
+      "description": "серіалізований результат втрачає обов'язкове поле spread_amount",
+      "killed": true
+    },
+    {
+      "id": "D-02",
+      "class": "форма результату",
+      "description": "серіалізоване поле final_amount помилково перейменоване на net_amount",
+      "killed": true
+    },
+    {
+      "id": "D-03",
+      "class": "форма результату",
+      "description": "ознака allowance_applied повертається рядком замість bool",
+      "killed": true
+    }
+  ]
+}
