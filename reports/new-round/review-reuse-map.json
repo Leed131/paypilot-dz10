@@ -1,0 +1,713 @@
+{
+  "status": "ai_assisted_mapping_for_manual_confirmation_not_completed_review",
+  "old_generated_sha256": "acf525d51184fedf42b5f1f17e096dfec91d8333bc567c190c676706838bc3f2",
+  "new_generated_sha256": "c16d65d160ec625c7dae8b904a8b358d12b82796341ab35f763e09370c19433f",
+  "old_review_source": "l11-work/hw-finalization/source-report-after-37f784f.md",
+  "new_baseline_function_count": 6,
+  "old_comparison_basis_function_count": 8,
+  "historical_time_policy": "Old 88 review / 27 rewrite minutes remain prior-pilot records only. Do not copy them as this new review or rewrite time. Time spent verifying/reusing now is a separate actual interval; unknown time stays unknown.",
+  "historical_ai_help": "Old G-07 and G-19 explanations include disclosed AI clarification; mapping and what_changed notes are AI-assisted. Current participant confirmation is still required.",
+  "summary": {
+    "new_functions": 23,
+    "old_functions": 25,
+    "exact_function_ast_matches": 7,
+    "new_without_old_counterpart": [
+      "G-10"
+    ],
+    "merged_new_record": {
+      "new": "G-20",
+      "old": [
+        "G-21",
+        "G-22"
+      ]
+    },
+    "old_without_standalone_new_counterpart": [
+      {
+        "old": "G-19",
+        "note": "A related inequality is now part of modified new G-17; do not transfer old novelty rejection."
+      },
+      {
+        "old": "G-20",
+        "note": "No all-tier final+spread=gross parametrized counterpart in new suite."
+      }
+    ]
+  },
+  "records": [
+    {
+      "new_id": "G-01",
+      "new_name": "test_mid_rate_is_ratio_of_eur_rates",
+      "old_ids": [
+        "G-01"
+      ],
+      "old_names": [
+        "test_mid_rate_is_ratio_of_eur_rates"
+      ],
+      "code_relation": "exact_function_ast",
+      "what_changed": "Тіло функції AST-ідентичне. Спільний TIER тепер next(iter(policy.TIERS)) замість TIERS[0]; на незмінній policy обидва дають tier1.",
+      "review_reason_check": "Попередній аналіз джерела expected можна використати як чернетку; старе посилання R-01 і його виконання належать попередньому проєкту.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-01",
+          "historical_verdict": "rejected",
+          "historical_criterion": "Оракул",
+          "historical_reason": "Очікуване рахується з production-таблиці RATES_TO_EUR тією ж формулою, що в модулі: тест лише повторює реалізацію, а помилку в таблиці не побачить. Літерала з вимог немає. До того ж CUR_A = EUR (курс 1.0), тож реально працює половина формули.",
+          "historical_action": "Відхиляю. Пишу окрему версію з літералом для пари без EUR: mid_rate(\"GBP\", \"USD\") ≈ 1.271739 (1.17 / 0.92). Посилання на наявний код: R-01 у tests/participant_rewrites/test_fx_participant_rewrites.py.",
+          "historical_minutes_text": "4 + 5",
+          "historical_review_minutes": 4,
+          "historical_rewrite_minutes": 5
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-02",
+      "new_name": "test_mid_rate_same_currency_is_one",
+      "old_ids": [
+        "G-02"
+      ],
+      "old_names": [
+        "test_mid_rate_same_currency_is_one"
+      ],
+      "code_relation": "exact_function_ast",
+      "what_changed": "Тіло функції AST-ідентичне; CUR_A/CUR_B формуються так само.",
+      "review_reason_check": "Попередню причину можна використати як чернетку; підтвердити новизну щодо поточного baseline і раніше прийнятих тестів.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-02",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "1.0 випливає з вимоги (обмін у ту саму валюту) і записане літералом; клас входу «та сама валюта» новий. Сліпий кут: CUR_A = EUR з курсом 1.0, тому тест пройде й для коду, який ігнорує один із курсів. Надійніше було б взяти GBP.",
+          "historical_action": "Залишаю; сліпий кут записано в причині.",
+          "historical_minutes_text": "3 + 0",
+          "historical_review_minutes": 3,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-03",
+      "new_name": "test_mid_rate_inverse_pair",
+      "old_ids": [
+        "G-03"
+      ],
+      "old_names": [
+        "test_mid_rate_inverse_pair"
+      ],
+      "code_relation": "exact_function_ast",
+      "what_changed": "Тіло функції AST-ідентичне; CUR_A/CUR_B формуються так само.",
+      "review_reason_check": "Попередній опис властивості й її сліпого кута можна використати як чернетку; не застосовувати числовий оракул до властивості.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-03",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено (властивість, оракул не застосовується)",
+          "historical_reason": "Властивість «A→B × B→A = 1», assertion точний. Ловить несиметричні дефекти, наприклад спред або округлення, вшиті в mid_rate. Не ловить переставлений напрям курсу: добуток і тоді дорівнює 1.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "4 + 0",
+          "historical_review_minutes": 4,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-04",
+      "new_name": "test_mid_rate_unknown_from_currency",
+      "old_ids": [
+        "G-04"
+      ],
+      "old_names": [
+        "test_mid_rate_unknown_from_currency"
+      ],
+      "code_relation": "exact_function_ast",
+      "what_changed": "Тіло функції AST-ідентичне, включно з ValueError і текстом XXX.",
+      "review_reason_check": "Попередній опис конкретного ValueError/message можна використати; звірити новизну з поточним baseline.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-04",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Конкретний ValueError і повідомлення з кодом валюти. Новий клас: невідома валюта «звідки» в mid_rate.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "4 + 0",
+          "historical_review_minutes": 4,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-05",
+      "new_name": "test_mid_rate_unknown_to_currency",
+      "old_ids": [
+        "G-05"
+      ],
+      "old_names": [
+        "test_mid_rate_unknown_to_currency"
+      ],
+      "code_relation": "exact_function_ast",
+      "what_changed": "Тіло функції AST-ідентичне, включно з ValueError і текстом YYY.",
+      "review_reason_check": "Попередній опис другої позиції аргументу можна використати; звірити з уже прийнятим G-04.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-05",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Те саме правило, але для другого аргументу: інша позиція, окрема гілка перевірки. Тип і текст з YYY конкретні.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "2 + 0",
+          "historical_review_minutes": 2,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-06",
+      "new_name": "test_quote_unknown_tier",
+      "old_ids": [
+        "G-06"
+      ],
+      "old_names": [
+        "test_quote_unknown_tier"
+      ],
+      "code_relation": "exact_function_ast",
+      "what_changed": "Тіло функції AST-ідентичне, включно з невідомим тіром.",
+      "review_reason_check": "Попередній опис невідомого тіру можна використати; поточний baseline не містить такої перевірки.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-06",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Конкретний ValueError з «Unknown tier». Новий клас входу: невідомий тір.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "3 + 0",
+          "historical_review_minutes": 3,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-07",
+      "new_name": "test_quote_unknown_currency",
+      "old_ids": [
+        "G-07"
+      ],
+      "old_names": [
+        "test_quote_unknown_currency"
+      ],
+      "code_relation": "exact_function_ast",
+      "what_changed": "Тіло функції AST-ідентичне. Старий текст причини посилається на F-08 старого baseline, якого в новому наборі немає.",
+      "review_reason_check": "Обов’язково вилучити/замінити аргумент про F-08. Поточний baseline із шести функцій не містить тесту невідомої валюти; поточну новизну підтверджує учасниця.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-07",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "F-08 перевіряє лише тип ValueError. G-07 додатково перевіряє фрагмент повідомлення «Unknown currency», тому додає нову перевірку результату помилки. Конкретний код валюти в повідомленні тут не перевіряється. Це уточнення трактування новизни результату помилки, а не новий клас вхідної валюти.",
+          "historical_action": "Залишено accepted; пояснення уточнено за допомогою AI.",
+          "historical_minutes_text": "3 + 0",
+          "historical_review_minutes": 3,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-08",
+      "new_name": "test_quote_within_allowance_has_no_spread",
+      "old_ids": [
+        "G-08"
+      ],
+      "old_names": [
+        "test_quote_within_allowance_has_no_spread"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "Замість 0.01 використано _amount_in(CUR_A, ALLOWANCE/2): на поточній policy 250 EUR. Додано gross ≈ amount*fx.mid_rate; нульові spread assertions і final≈gross лишилися.",
+      "review_reason_check": "Оновити число 0.01 і згадати доданий самопосилальний gross. Перевірити новизну щодо M-01/M-04/M-06, які вже перевіряють безкоштовний обмін і частину цих полів.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-08",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Правило з імені (нуль спреду в межах ліміту) перевірено літералами 0.0; 0.01 гарантовано в ліміті. Останній рядок final ≈ gross порівнює модуль сам із собою й незалежно нічого не доводить.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "2 + 0",
+          "historical_review_minutes": 2,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-09",
+      "new_name": "test_quote_exactly_at_allowance_boundary_is_within",
+      "old_ids": [
+        "G-10"
+      ],
+      "old_names": [
+        "test_quote_exactly_at_allowance_boundary_is_within"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "Тепер amount дорівнює всьому ліміту без allowance_used_eur (500 EUR для tier1), а не 1 EUR з used=499. Додано spread_pct==0.0, але обидві assertion стоять усередині умовного if.",
+      "review_reason_check": "Старе пояснення «499+1» і посилання на старі G-10/G-15 не переносити. У поточному коді звірити реальну межу, умовний if та новизну щодо M-04 на межі tier2.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-10",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Межа справжня: використано 499 EUR + обмін 1 EUR = рівно 500, ліміт tier1. Очікуване True — літерал. Слабко: перевіряється тільки прапорець, а не те, що spread_amount = 0. Друга сторона межі є в G-15.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "5 + 0",
+          "historical_review_minutes": 5,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-10",
+      "new_name": "test_quote_zero_amount",
+      "old_ids": [],
+      "old_names": [],
+      "code_relation": "new_function_without_old_counterpart",
+      "what_changed": "Окремої функції quote для нульової суми в старій генерації не було. Старий transfer_fee(0) належить іншій функції модуля.",
+      "review_reason_check": "Потрібна нова власна оцінка: перевіряється окремий клас нульової суми quote. У старому журналі прямої відповіді немає.",
+      "old_records_historical_only": [],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-11",
+      "new_name": "test_quote_fields_echo_inputs",
+      "old_ids": [
+        "G-09"
+      ],
+      "old_names": [
+        "test_quote_fields_are_echoed"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "Змінено ім’я, amount 0.01→10 і used 0→1.5. Assertion на gross вилучено; echo полів розписано окремо, очікуваний allowance взято з глобальної ALLOWANCE.",
+      "review_reason_check": "Оновити введені числа й прибрати згадку про відсутній gross assertion. Відокремити echo вхідних даних від expected із production-константи/fx.mid_rate.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-09",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Правило з імені (поля входу повертаються без змін) перевірено проти моїх вхідних значень: валюти, тір, сума, used = 0.0. Решта рядків самопосилальні: mid_rate порівнюється з fx.mid_rate, allowance_total з production-константою, gross з q.mid_rate. Вони нічого не доводять, але правило з імені не псують.",
+          "historical_action": "Залишаю; самопосилальні рядки записано як сліпий кут.",
+          "historical_minutes_text": "4 + 0",
+          "historical_review_minutes": 4,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-12",
+      "new_name": "test_quote_over_allowance_charges_tier_spread",
+      "old_ids": [
+        "G-11"
+      ],
+      "old_names": [
+        "test_quote_over_allowance_charges_tier_spread"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "Вхід змінився з ALLOWANCE+1000 на ALLOWANCE*2+100 (1500→1100 EUR для tier1). Очікуваний spread_pct далі з policy; expected spread_amount тепер із q.gross_amount*q.spread_pct, а не локального pct.",
+      "review_reason_check": "Основу старого пояснення про джерело expected можна взяти; уточнити, що тепер використано q.spread_pct. Посилання на старий R-02/виконане переписування не вважати новим.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-11",
+          "historical_verdict": "rejected",
+          "historical_criterion": "Оракул",
+          "historical_reason": "Правило з імені (береться спред тіру) перевіряється production-константою FX_SPREAD_PCT і формулою від q.gross_amount з того самого результату. Якщо відсоток у таблиці неправильний або gross порахований з помилкою, тест однаково пройде.",
+          "historical_action": "Відхиляю. Окрема версія з літералами: 1500 EUR → USD, tier1, ліміт не використано: spread_pct 1.5, spread_amount ≈ 24.456522, final_amount ≈ 1605.978261. Посилання на наявний код: R-02 у tests/participant_rewrites/test_fx_participant_rewrites.py.",
+          "historical_minutes_text": "5 + 6",
+          "historical_review_minutes": 5,
+          "historical_rewrite_minutes": 6
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-13",
+      "new_name": "test_quote_used_allowance_pushes_over_limit",
+      "old_ids": [
+        "G-15"
+      ],
+      "old_names": [
+        "test_quote_prior_usage_pushes_over_allowance"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "Перевищення після вичерпаного ліміту: обмін 1→10 EUR. Вилучено перевірку allowance_used_before_eur, додано spread_pct==policy.FX_SPREAD_PCT[TIER].",
+      "review_reason_check": "Оновити 1 EUR→10 EUR та перелік assertions; прибрати посилання на старі номери. Звірити новизну з M-05 (вичерпаний tier2) і попередніми новими G-записами.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-15",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Друга сторона межі з G-10: ліміт уже вичерпано (used = 500), і 1 EUR виходить за нього. Очікуване False — літерал; total із константи використано лише для вибору входу, це дозволено. Суму спреду не перевіряє.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "2 + 0",
+          "historical_review_minutes": 2,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-14",
+      "new_name": "test_quote_spread_override_applies_when_over_limit",
+      "old_ids": [
+        "G-12"
+      ],
+      "old_names": [
+        "test_quote_spread_override_used_when_over_allowance"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "Перейменовано функцію; обмін із ALLOWANCE+1000 змінено на ALLOWANCE+100 (1500→600 EUR). Override 2.5 і дві assertion за змістом ті самі.",
+      "review_reason_check": "Старий опис override як нового класу входу можна використати як чернетку; оновити ім’я/суму та відокремити literal 2.5 від derived spread_amount.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-12",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Правило з імені (override замінює спред тіру) видно з spread_pct == 2.5; 2.5 — вхідне значення тесту, не константа модуля. spread_amount рахується від gross модуля, це слабше місце. Новий клас входу — параметр override.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "3 + 0",
+          "historical_review_minutes": 3,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-15",
+      "new_name": "test_quote_spread_override_ignored_within_limit",
+      "old_ids": [
+        "G-14"
+      ],
+      "old_names": [
+        "test_quote_spread_override_ignored_within_allowance"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "Перейменовано функцію; замість 0.01 використано половину allowance (250 EUR). Override 5.0, очікувані spread_pct та spread_amount 0.0 лишилися.",
+      "review_reason_check": "Стару основу про пріоритет allowance над override можна використати; оновити суму, новий номер і звірити порядок прийнятих тестів.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-14",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Нова комбінація: override при сумі в межах ліміту. Перевіряє, що ліміт має пріоритет над override; очікування — літерали 0.0.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "4 + 0",
+          "historical_review_minutes": 4,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-16",
+      "new_name": "test_quote_spread_override_zero_is_respected",
+      "old_ids": [
+        "G-13"
+      ],
+      "old_names": [
+        "test_quote_spread_override_zero_is_respected"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "Обмін ALLOWANCE+1000→ALLOWANCE+100 (1500→600 EUR). Залишено spread_pct==0.0, а spread_amount==0.0 замінено на властивість final≈gross.",
+      "review_reason_check": "Вилучити стару фразу «обидва очікування — літерали 0.0»: друге тепер final≈gross. Оцінити новий код, зберігши ідею окремого класу override=0.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-13",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Формально те саме поле, що в G-12, з іншим числом, але 0.0 — окремий клас: ловить типовий баг override or tier_pct, коли нуль сприймається як «override немає». Обидва очікування — літерали 0.0.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "5 + 0",
+          "historical_review_minutes": 5,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-17",
+      "new_name": "test_partial_allowance_charges_only_excess",
+      "old_ids": [
+        "G-16",
+        "G-19"
+      ],
+      "old_names": [
+        "test_partial_allowance_charges_only_excess_share",
+        "test_partial_allowance_never_exceeds_full_spread"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "Частковий ліміт тепер used=ALLOWANCE/2, amount=remaining+100 (250 used і 350 EUR), share=100/350 замість 0.5. Додано override=1.0 замість policy spread. Expected spread усе ще обчислюється з q.gross_amount та share; додано порівняння q.spread_amount<full.spread_amount (споріднене зі старим G-19, але інші вхідні дані).",
+      "review_reason_check": "Старі конкретні 450+100, частка 0.5 і production FX_SPREAD_PCT тут більше не підходять. Потрібно звірити derived oracle/властивість для фактичного override=1.0. Старе відхилення G-19 за новизною щодо F-06 не переносити: у поточному baseline немає partial_allowance.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-16",
+          "historical_verdict": "rejected",
+          "historical_criterion": "Оракул",
+          "historical_reason": "Очікуваний спред = gross з результату модуля × 0.5 × production-константа FX_SPREAD_PCT. Вхід вибрано добре (450 + 100 при ліміті 500 → половина в ліміті), але саме число знову виведене з модуля й таблиці.",
+          "historical_action": "Відхиляю. Окрема версія: 100 EUR → USD, tier1, used 450, partial_allowance=True → spread_amount ≈ 0.815217 (108.695652 × 0.5 × 1.5 %). Посилання на наявний код: R-05 у tests/participant_rewrites/test_fx_participant_rewrites.py.",
+          "historical_minutes_text": "4 + 5",
+          "historical_review_minutes": 4,
+          "historical_rewrite_minutes": 5
+        },
+        {
+          "old_id": "G-19",
+          "historical_verdict": "rejected",
+          "historical_criterion": "Новизна",
+          "historical_reason": "Клас «EUR→USD, tier1, без попереднього використання ліміту, сума понад ліміт, partial_allowance=True» та поле spread_amount уже перевіряє F-06 незалежним числовим очікуванням. Інша сума й додаткова властивість не додають нового класу входу або поля за цією рубрикою. Нерівність коректна для перевірки властивості й може виявити завищений частковий спред; сама наявність <= не є причиною відхилення.",
+          "historical_action": "Залишено rejected без переписування; цей клас уже охоплено F-06. Критерій і пояснення уточнено за допомогою AI.",
+          "historical_minutes_text": "2 + 0",
+          "historical_review_minutes": 2,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-18",
+      "new_name": "test_partial_allowance_fully_exhausted_equals_full_spread",
+      "old_ids": [
+        "G-17"
+      ],
+      "old_names": [
+        "test_partial_allowance_with_exhausted_limit_equals_full_spread"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "Перейменовано функцію. Used тепер ALLOWANCE+50 замість рівно ALLOWANCE; сума 100 EUR замість ALLOWANCE+1000. Для обох quote задано override=1.0. Властивість partial≈full збережена.",
+      "review_reason_check": "Старий опис властивості partial≈full можна використати як чернетку; зазначити used понад ліміт та override. Новизну перевіряти за поточним baseline без partial_allowance.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-17",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено (властивість, оракул не застосовується)",
+          "historical_reason": "Властивість: при вичерпаному ліміті часткове списання дорівнює повному; assertion точний. Ловить помилки в залишку ліміту (від'ємний залишок, частка більша за 1 або 0). Не ловить помилку, спільну для обох режимів, наприклад неправильний відсоток.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "2 + 0",
+          "historical_review_minutes": 2,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-19",
+      "new_name": "test_partial_allowance_flag_irrelevant_within_limit",
+      "old_ids": [
+        "G-18"
+      ],
+      "old_names": [
+        "test_partial_allowance_flag_irrelevant_within_allowance"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "Перейменовано функцію; вхід 0.01→ALLOWANCE/4 (125 EUR). Partial=True та expected allowance_applied True і spread_amount 0.0 збережені.",
+      "review_reason_check": "Старий опис прапорця partial усередині allowance можна використати; оновити вхід і порівняти з новими раніше прийнятими partial-тестами.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-18",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Новий вхід: прапорець partial_allowance у межах ліміту. Ловить, якщо часткова гілка щось списує, коли ліміту вистачає. Очікування — літерали.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "3 + 0",
+          "historical_review_minutes": 3,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-20",
+      "new_name": "test_as_dict_rounds_floats_and_keeps_other_types",
+      "old_ids": [
+        "G-21",
+        "G-22"
+      ],
+      "old_names": [
+        "test_as_dict_rounds_floats_to_six_places",
+        "test_as_dict_keeps_non_floats_untouched"
+      ],
+      "code_relation": "merged_old_functions",
+      "what_changed": "Дві старі as_dict функції злиті в одну. FxQuote тепер створюється іменованими аргументами, а не 12 позиційними; amount і mid_rate округлюються до 1.123457/0.123457. Вилучено assertion округлення gross з 1.0000004. Перевірки рядка/bool і set ключів збережені за змістом, але об’єкт сконструйовано напряму, а не fx.quote.",
+      "review_reason_check": "Об’єднати лише релевантні частини двох старих відповідей. Критика позиційних аргументів більше не підходить. Для ключів врахувати самопосилальний set і фактичний іменований конструктор; не копіювати старе твердження про пропущене поле без нової перевірки.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-21",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Очікування — літерали, і 1.123456789 → 1.123457 відрізняє округлення від відкидання. Новий результат — as_dict. Крихко: FxQuote створюється 12 позиційними аргументами; якщо порядок полів зміниться, тест упаде з незрозумілою причиною.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "4 + 0",
+          "historical_review_minutes": 4,
+          "historical_rewrite_minutes": 0
+        },
+        {
+          "old_id": "G-22",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Перевіряє, що as_dict не змінює рядки й bool і не губить ключі; значення — вхідні дані тесту. Ключі звіряються з __dataclass_fields__, тобто модуль із самим собою: якщо поле зникне з dataclass, тест цього не помітить.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "4 + 0",
+          "historical_review_minutes": 4,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-21",
+      "new_name": "test_transfer_fee_unknown_type",
+      "old_ids": [
+        "G-25"
+      ],
+      "old_names": [
+        "test_transfer_fee_unknown_type"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "Перенесено в інший порядок. Невідомий transfer type та expected ValueError/message ті самі; amount 10.0→100.",
+      "review_reason_check": "Попередній аналіз ValueError і повідомлення можна використати як чернетку; оновити номер та суму, новизну звірити з поточним baseline без transfer_fee.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-25",
+          "historical_verdict": "accepted",
+          "historical_criterion": "Порушень не виявлено",
+          "historical_reason": "Конкретний ValueError з «Unknown transfer type». Новий клас входу.",
+          "historical_action": "Залишаю.",
+          "historical_minutes_text": "3 + 0",
+          "historical_review_minutes": 3,
+          "historical_rewrite_minutes": 0
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-22",
+      "new_name": "test_transfer_fee_formula",
+      "old_ids": [
+        "G-23"
+      ],
+      "old_names": [
+        "test_transfer_fee_formula"
+      ],
+      "code_relation": "equivalent_after_identifier_renaming",
+      "what_changed": "За змістом та сама параметризація всіх transfer types для 250.0. Лише локальні імена transfer_type→ttype, result→res та відповідний аргумент декоратора змінені.",
+      "review_reason_check": "Попередній аналіз expected із TRANSFER_FEES можна використати як чернетку після звірки нового коду; старий R-03 і 8 хв переписування залишаються історичними.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-23",
+          "historical_verdict": "rejected",
+          "historical_criterion": "Оракул",
+          "historical_reason": "flat, pct і total беруться з production-таблиці TRANSFER_FEES і рахуються тією ж формулою, що в коді. Помилку в таблиці тест не побачить.",
+          "historical_action": "Відхиляю. Окрема версія: параметризація з літералами для 250 EUR: internal 0.00, sepa 0.35, swift 15.75, card 3.00. Посилання на наявний код: R-03 у tests/participant_rewrites/test_fx_participant_rewrites.py.",
+          "historical_minutes_text": "4 + 8",
+          "historical_review_minutes": 4,
+          "historical_rewrite_minutes": 8
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    },
+    {
+      "new_id": "G-23",
+      "new_name": "test_transfer_fee_zero_amount_is_flat_only",
+      "old_ids": [
+        "G-24"
+      ],
+      "old_names": [
+        "test_transfer_fee_zero_amount_is_flat_only"
+      ],
+      "code_relation": "modified_counterpart",
+      "what_changed": "За змістом той самий перший transfer type та expected round(flat,2) з policy. Локальні t→ttype та literal 0.0→0 змінені.",
+      "review_reason_check": "Попередній аналіз джерела flat і першого internal type можна використати як чернетку; старий R-04 і його 3 хв переписування залишаються історичними.",
+      "old_records_historical_only": [
+        {
+          "old_id": "G-24",
+          "historical_verdict": "rejected",
+          "historical_criterion": "Оракул",
+          "historical_reason": "Очікуване round(flat, 2) узято з production-таблиці. До того ж next(iter(...)) дає internal, де і flat, і відсоток дорівнюють 0, тож «тільки фіксована частина» тут не перевіряється взагалі: 0 = 0.",
+          "historical_action": "Відхиляю. Окрема версія: transfer_fee(0.0, \"swift\") [\"total_fee_eur\"] == 15.00 — тип, у якого є обидві частини. Посилання на наявний код: R-04 у tests/participant_rewrites/test_fx_participant_rewrites.py.",
+          "historical_minutes_text": "4 + 3",
+          "historical_review_minutes": 4,
+          "historical_rewrite_minutes": 3
+        }
+      ],
+      "requires_current_user_confirmation": true,
+      "current_verdict": null,
+      "current_review_minutes": null,
+      "current_rewrite_minutes": null
+    }
+  ]
+}

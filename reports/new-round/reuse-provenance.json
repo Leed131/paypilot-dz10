@@ -1,0 +1,43 @@
+{
+  "kind": "prior_laboratory_artifacts_reused_after_new_generation",
+  "baseline_commit": "0a5283e21b6e20ca91627522170cf51af9eeed72",
+  "original_current_generation_commit": "6ee87433f9387a99b80f740afd046c50a919a0a4",
+  "prior_project": "Separate prior paypilot-l11 pilot, preserved unchanged by this helper.",
+  "rewrites_sha256": "fa1f65b27da0fb629b7059b884aa823ce0263f26ba12d9a83b909c729b762628",
+  "rewrites_functions": 5,
+  "rewrites_cases": 8,
+  "rewrite_provenance": "Participant code from the earlier PDF, transcribed and numerically checked by ChatGPT/Codex with rel=0 added. Reused unchanged, not newly authored in this round.",
+  "historical_review_minutes": 88,
+  "historical_rewrite_minutes": 27,
+  "historical_time_policy": "Prior-pilot minutes retained only as history; not assigned to current review, reuse or rewrites.",
+  "new_transfer_human_minutes": null,
+  "mapping": [
+    {
+      "rewrite": "R-01",
+      "old_generated": "G-01",
+      "current_generated": "G-01"
+    },
+    {
+      "rewrite": "R-02",
+      "old_generated": "G-11",
+      "current_generated": "G-12"
+    },
+    {
+      "rewrite": "R-03",
+      "old_generated": "G-23",
+      "current_generated": "G-22"
+    },
+    {
+      "rewrite": "R-04",
+      "old_generated": "G-24",
+      "current_generated": "G-23"
+    },
+    {
+      "rewrite": "R-05",
+      "old_generated": "G-16",
+      "current_generated": "G-17"
+    }
+  ],
+  "review_policy": "Previous answers are reusable draft sources. Only participant-confirmed current verdicts and measured current time are final.",
+  "final_remote_clone_policy": "After public push verify a fresh remote clone; do not commit the check report."
+}
