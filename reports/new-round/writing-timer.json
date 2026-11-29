@@ -1,5 +1,5 @@
 {
-  "status": "running",
+  "status": "finished",
   "method": "automatic host UTC/local wall clock plus monotonic readings",
   "start": {
     "utc": "2026-11-29T14:32:08.048777+00:00",
@@ -7,10 +7,18 @@
     "epoch_seconds": 1795962728.048777,
     "monotonic_seconds": 2311.633356541
   },
-  "finish": null,
-  "elapsed_minutes": null,
+  "finish": {
+    "utc": "2026-11-29T15:15:46.030672+00:00",
+    "local": "2026-11-29T16:15:46.030672+01:00",
+    "epoch_seconds": 1795965346.030672,
+    "monotonic_seconds": 29.275738333
+  },
+  "elapsed_minutes": 43.63303158283234,
   "breaks": "not yet reported",
   "includes": "manual writing, reading requirements, local fixes and original-module pytest run",
   "prior_ai_exposure": true,
-  "test_functions_at_start": 0
+  "test_functions_at_start": 0,
+  "elapsed_monotonic_seconds": -2282.357618208,
+  "breaks_minutes_participant_reported": 20.0,
+  "writing_assistance": "зробила по шаблону"
 }
