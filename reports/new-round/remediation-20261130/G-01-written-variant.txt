@@ -1,0 +1,5 @@
+def test_mid_rate_gbp_to_usd_uses_tariff_rates():
+    # 1 GBP = 1.17 EUR, 1 USD = 0.92 EUR
+    # 1.17 / 0.92 = 1.271739
+    result = fx.mid_rate("GBP", "USD")
+    assert result == pytest.approx(1.271739, abs=1e-6)

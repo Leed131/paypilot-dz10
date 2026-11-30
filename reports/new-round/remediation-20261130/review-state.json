@@ -1,0 +1,2406 @@
+{
+  "schema": 1,
+  "capture_kind": "human-browser-new-round",
+  "session_id": "20261130-200818-411a3c48",
+  "created_utc": "2026-11-30T19:08:18.208785+00:00",
+  "root": "/Users/mois/Downloads/paypilot-dz10",
+  "source_sha256": {
+    "tests/generated/test_fx_generated.py": "c16d65d160ec625c7dae8b904a8b358d12b82796341ab35f763e09370c19433f",
+    "tests/manual/test_fx_manual.py": "728ba77b0c4ea4c05cdd8bc6102bddcf2f112c0532d11bdfbf6e769e7be480f1",
+    "prompts/review-criteria.md": "eba3b925342960f6df6ba09a128f00771ddf500d1719328c417c42be80f57bb8",
+    "tests/rewritten/test_fx_rewritten.py": "fa1f65b27da0fb629b7059b884aa823ce0263f26ba12d9a83b909c729b762628",
+    "app/engines/fx.py": "b0a2262dc6b3da959bb9b87cdd9ee3a2f77447b6d4eb04ba78dd206cd88e51b2",
+    "app/engines/policy.py": "a1d17a111bb57181d065cd3f0f388ba62c68ed808c0fb7664090f1a2c11a8f91"
+  },
+  "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "helper_sha256": "edf7fa97d926c391750d34497461dec181601677c6f3606f34665700de60a970",
+  "source_commit": "c814e85ddc31a30a64ce75a94f8f09948bf32437",
+  "source_binding": "Six SHA-256 hashes; native HEAD is not an equality gate.",
+  "study_context": "Measured human rereview after previous AI code, assisted judgments and mutation results; not blind.",
+  "participant_declaration": {
+    "acknowledged": true,
+    "utc": "2026-11-30T19:25:25.903708+00:00",
+    "assistance": "Асистент створив форму та пояснив порядок роботи.",
+    "text": "Participant authors the verdicts; this is a measured rereview after previously seen AI and mutation results."
+  },
+  "index": 22,
+  "items": [
+    {
+      "id": "G-01",
+      "name": "test_mid_rate_is_ratio_of_eur_rates",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T19:25:25.903788+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "rejected",
+            "criterion": "Оракул",
+            "reason": "чікуване рахується з production-таблиці RATES_TO_EUR тією ж формулою, що в mid_rate; помилку в самій таблиці курсів тест не побачить, бо порівнює модуль із самим собоюю",
+            "action": "new",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "def test_mid_rate_gbp_to_usd_uses_tariff_rates():\n    # 1 GBP = 1.17 EUR, 1 USD = 0.92 EUR\n    # 1.17 / 0.92 = 1.271739\n    result = fx.mid_rate(\"GBP\", \"USD\")\n    assert result == pytest.approx(1.271739, abs=1e-6)",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T19:25:25.903810+00:00",
+              "ended_utc": "2026-11-30T19:32:46.377761+00:00",
+              "seconds": 440.467458,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 247.489995166,
+              "perf_counter_end": 687.957453541
+            },
+            {
+              "phase": "rewrite",
+              "started_utc": "2026-11-30T19:32:54.510107+00:00",
+              "ended_utc": "2026-11-30T19:36:36.827285+00:00",
+              "seconds": 222.313877,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 696.089705083,
+              "perf_counter_end": 918.403582166
+            }
+          ],
+          "review": {
+            "verdict": "rejected",
+            "criterion": "Оракул",
+            "reason": "чікуване рахується з production-таблиці RATES_TO_EUR тією ж формулою, що в mid_rate; помилку в самій таблиці курсів тест не побачить, бо порівнює модуль із самим собоюю",
+            "action": "new",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "R-01",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 440.467458,
+            "saved_utc": "2026-11-30T19:32:46.377799+00:00"
+          },
+          "rewrite": {
+            "status": "written_human",
+            "seconds": 222.313877,
+            "minutes": 3.705231283333333,
+            "code": "def test_mid_rate_gbp_to_usd_uses_tariff_rates():\n    # 1 GBP = 1.17 EUR, 1 USD = 0.92 EUR\n    # 1.17 / 0.92 = 1.271739\n    result = fx.mid_rate(\"GBP\", \"USD\")\n    assert result == pytest.approx(1.271739, abs=1e-6)",
+            "note": "",
+            "saved_utc": "2026-11-30T19:36:36.827345+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-02",
+      "name": "test_mid_rate_same_currency_is_one",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T19:36:47.151924+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "жоден крітерій не порушен",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T19:36:47.151960+00:00",
+              "ended_utc": "2026-11-30T19:38:27.348861+00:00",
+              "seconds": 100.195412,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 928.728119208,
+              "perf_counter_end": 1028.923531333
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "жоден крітерій не порушен",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 100.195412,
+            "saved_utc": "2026-11-30T19:38:27.348914+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-03",
+      "name": "test_mid_rate_inverse_pair",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T19:38:35.338613+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Тест порівнює модуль сам із собою, і для властивостей це нормально.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T19:38:35.338696+00:00",
+              "ended_utc": "2026-11-30T19:39:46.640700+00:00",
+              "seconds": 71.300936,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 1036.913267958,
+              "perf_counter_end": 1108.214203791
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Тест порівнює модуль сам із собою, і для властивостей це нормально.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 71.300936,
+            "saved_utc": "2026-11-30T19:39:46.640752+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-04",
+      "name": "test_mid_rate_unknown_from_currency",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T19:39:53.394487+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Тест перевіряє точний текст помилки. Якщо текст колись перепишуть, тест упаде, хоча модуль працюватиме правильно. Це не причина відхиляти тест, але це можна записати як слабке місце.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T19:39:53.394517+00:00",
+              "ended_utc": "2026-11-30T19:41:21.645038+00:00",
+              "seconds": 88.249195,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 1114.967933625,
+              "perf_counter_end": 1203.217129083
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Тест перевіряє точний текст помилки. Якщо текст колись перепишуть, тест упаде, хоча модуль працюватиме правильно. Це не причина відхиляти тест, але це можна записати як слабке місце.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 88.249195,
+            "saved_utc": "2026-11-30T19:41:21.645176+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-05",
+      "name": "test_mid_rate_unknown_to_currency",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T19:41:26.178499+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Невідома валюта на другому місці теж дає помилку «Unknown currency: YYY».\nG-04 перевіряв лише перше місце. Якщо модуль забуде перевірити друге,\nG-04 цього не помітить, а G-05 помітить. Тому тест потрібен.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T19:41:26.178530+00:00",
+              "ended_utc": "2026-11-30T19:46:46.726296+00:00",
+              "seconds": 320.560477,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 1207.750581125,
+              "perf_counter_end": 1528.311058375
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Невідома валюта на другому місці теж дає помилку «Unknown currency: YYY».\nG-04 перевіряв лише перше місце. Якщо модуль забуде перевірити друге,\nG-04 цього не помітить, а G-05 помітить. Тому тест потрібен.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 320.560477,
+            "saved_utc": "2026-11-30T19:46:46.726367+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-06",
+      "name": "test_quote_unknown_tier",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T19:46:51.832142+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Це новий випадок.\naction: прийнято як є",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T19:46:51.832221+00:00",
+              "ended_utc": "2026-11-30T19:47:57.269014+00:00",
+              "seconds": 65.436119,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 1533.416952708,
+              "perf_counter_end": 1598.853071458
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Це новий випадок.\naction: прийнято як є",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 65.436119,
+            "saved_utc": "2026-11-30T19:47:57.269075+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-07",
+      "name": "test_quote_unknown_currency",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T19:48:02.837376+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Тест перевіряє, що quote теж видає помилку на невідому валюту.\nG-04 перевіряв іншу функцію — mid_rate. Тому це новий випадок.\nСлабке місце: не перевіряє, яку саме валюту названо в помилці.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T19:48:02.837404+00:00",
+              "ended_utc": "2026-11-30T19:49:42.753899+00:00",
+              "seconds": 99.915471,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 1604.421417208,
+              "perf_counter_end": 1704.336888208
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Тест перевіряє, що quote теж видає помилку на невідому валюту.\nG-04 перевіряв іншу функцію — mid_rate. Тому це новий випадок.\nСлабке місце: не перевіряє, яку саме валюту названо в помилці.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 99.915471,
+            "saved_utc": "2026-11-30T19:49:42.754025+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-08",
+      "name": "test_quote_within_allowance_has_no_spread",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T19:49:46.267777+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Обмін у межах безкоштовного ліміту: спреду немає.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T19:49:46.267795+00:00",
+              "ended_utc": "2026-11-30T19:50:49.938587+00:00",
+              "seconds": 63.670127,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 1707.850767708,
+              "perf_counter_end": 1771.520895041
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Обмін у межах безкоштовного ліміту: спреду немає.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 63.670127,
+            "saved_utc": "2026-11-30T19:50:49.938721+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-09",
+      "name": "test_quote_exactly_at_allowance_boundary_is_within",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T19:50:53.658926+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Обмін рівно на суму ліміту ",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "Обидва assert стоять усередині if. Якщо умова колись стане хибною,\nтест пройде, нічого не перевіривши. Зараз умова істинна (500 ≤ 500),\nтому перевірки виконуються. У рубриці немає критерію для такого випадку.",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T19:50:53.658963+00:00",
+              "ended_utc": "2026-11-30T19:53:25.018166+00:00",
+              "seconds": 151.357671,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 1775.241262916,
+              "perf_counter_end": 1926.598933791
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Обмін рівно на суму ліміту ",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "Обидва assert стоять усередині if. Якщо умова колись стане хибною,\nтест пройде, нічого не перевіривши. Зараз умова істинна (500 ≤ 500),\nтому перевірки виконуються. У рубриці немає критерію для такого випадку.",
+            "blind_spot": "",
+            "review_seconds": 151.357671,
+            "saved_utc": "2026-11-30T19:53:25.018218+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-10",
+      "name": "test_quote_zero_amount",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T19:53:31.237674+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Обмін нуля: сума 0, результат 0, ліміт не порушено.Усі очікування — готові числа (True, 0, 0).",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T19:53:31.237709+00:00",
+              "ended_utc": "2026-11-30T19:54:26.996531+00:00",
+              "seconds": 55.75823,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 1932.818427375,
+              "perf_counter_end": 1988.576657166
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Обмін нуля: сума 0, результат 0, ліміт не порушено.Усі очікування — готові числа (True, 0, 0).",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 55.75823,
+            "saved_utc": "2026-11-30T19:54:26.996907+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-11",
+      "name": "test_quote_fields_echo_inputs",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T19:54:30.288872+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Тест передає валюти, суму 10, тір і ліміт 1.5 і перевіряє,\nщо в результаті стоять ті самі значення.\nТаких перевірок у мене ще не було, тому тест потрібен.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "allowance_total_eur порівнюється з константою з policy, а mid_rate — з самим модулем. Ці два рядки нічого не доводять.",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T19:54:30.288930+00:00",
+              "ended_utc": "2026-11-30T19:58:04.018938+00:00",
+              "seconds": 213.727845,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 1991.869059125,
+              "perf_counter_end": 2205.596903708
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Тест передає валюти, суму 10, тір і ліміт 1.5 і перевіряє,\nщо в результаті стоять ті самі значення.\nТаких перевірок у мене ще не було, тому тест потрібен.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "allowance_total_eur порівнюється з константою з policy, а mid_rate — з самим модулем. Ці два рядки нічого не доводять.",
+            "review_seconds": 213.727845,
+            "saved_utc": "2026-11-30T19:58:04.018983+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-12",
+      "name": "test_quote_over_allowance_charges_tier_spread",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T19:58:07.216622+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "rejected",
+            "criterion": "Оракул",
+            "reason": "Головне правило (спред тіру понад ліміт) звіряється з policy.FX_SPREAD_PCT, тобто з таблицею самого модуля. Якщо в таблиці буде помилка, тест її не помітить. Суми теж рахуються з полів того самого результату.",
+            "action": "exclude",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T19:58:07.216650+00:00",
+              "ended_utc": "2026-11-30T20:00:16.921358+00:00",
+              "seconds": 129.703382,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 2208.794595541,
+              "perf_counter_end": 2338.497977958
+            }
+          ],
+          "review": {
+            "verdict": "rejected",
+            "criterion": "Оракул",
+            "reason": "Головне правило (спред тіру понад ліміт) звіряється з policy.FX_SPREAD_PCT, тобто з таблицею самого модуля. Якщо в таблиці буде помилка, тест її не помітить. Суми теж рахуються з полів того самого результату.",
+            "action": "exclude",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 129.703382,
+            "saved_utc": "2026-11-30T20:00:16.921467+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-13",
+      "name": "test_quote_used_allowance_pushes_over_limit",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T20:00:21.036193+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "rejected",
+            "criterion": "Новизна",
+            "reason": "Ліміт уже вичерпано, наступний обмін → allowance_applied=False.",
+            "action": "exclude",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T20:00:21.036233+00:00",
+              "ended_utc": "2026-11-30T20:02:34.626811+00:00",
+              "seconds": 133.589226,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 2342.612836958,
+              "perf_counter_end": 2476.20206275
+            }
+          ],
+          "review": {
+            "verdict": "rejected",
+            "criterion": "Новизна",
+            "reason": "Ліміт уже вичерпано, наступний обмін → allowance_applied=False.",
+            "action": "exclude",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 133.589226,
+            "saved_utc": "2026-11-30T20:02:34.626836+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-14",
+      "name": "test_quote_spread_override_applies_when_over_limit",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T20:02:41.822779+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Понад ліміт діє ручний спред (override): передали 2.5 і отримали spread_pct=2.5.Очікування — те, що тест сам передав, а не таблиця модуля.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "spread_amount рахується від gross_amount самого  модуля, тож правильну суму не доводить.",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T20:02:41.822808+00:00",
+              "ended_utc": "2026-11-30T20:06:40.578208+00:00",
+              "seconds": 238.752991,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 2483.397997333,
+              "perf_counter_end": 2722.150988083
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Понад ліміт діє ручний спред (override): передали 2.5 і отримали spread_pct=2.5.Очікування — те, що тест сам передав, а не таблиця модуля.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "spread_amount рахується від gross_amount самого  модуля, тож правильну суму не доводить.",
+            "review_seconds": 238.752991,
+            "saved_utc": "2026-11-30T20:06:40.578261+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-15",
+      "name": "test_quote_spread_override_ignored_within_limit",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T20:06:43.950503+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "У межах ліміту ручний спред не діє: передали override 5.0,  а спреду все одно немає (spread_pct=0.0, spread_amount=0.0).",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "тест не перевіряє allowance_applied=True.",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T20:06:43.950545+00:00",
+              "ended_utc": "2026-11-30T20:08:13.460952+00:00",
+              "seconds": 89.509492,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 2725.523307708,
+              "perf_counter_end": 2815.032799625
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "У межах ліміту ручний спред не діє: передали override 5.0,  а спреду все одно немає (spread_pct=0.0, spread_amount=0.0).",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "тест не перевіряє allowance_applied=True.",
+            "review_seconds": 89.509492,
+            "saved_utc": "2026-11-30T20:08:13.461010+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-16",
+      "name": "test_quote_spread_override_zero_is_respected",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T20:08:16.873463+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Тест перевіряє, що ручний спред 0 справді дає 0, а не підміняється звичайним спредом тіру; G-14 такої помилки не помітить.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "Другий assert (final≈gross) порівнює модуль сам із собою, тож помилку в gross_amount він не помітить.",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T20:08:16.873517+00:00",
+              "ended_utc": "2026-11-30T20:10:18.700691+00:00",
+              "seconds": 121.825877,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 2818.445345833,
+              "perf_counter_end": 2940.271222416
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Тест перевіряє, що ручний спред 0 справді дає 0, а не підміняється звичайним спредом тіру; G-14 такої помилки не помітить.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "Другий assert (final≈gross) порівнює модуль сам із собою, тож помилку в gross_amount він не помітить.",
+            "review_seconds": 121.825877,
+            "saved_utc": "2026-11-30T20:10:18.700746+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-17",
+      "name": "test_partial_allowance_charges_only_excess",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T20:10:21.380157+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "rejected",
+            "criterion": "Оракул",
+            "reason": "Тест рахує очікуване тією ж формулою, що й модуль, тому помилки в розрахунку не помітить.\naction: Беру готовий R-05: там те саме правило перевірено готовим числом.",
+            "action": "reuse",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "R-05",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T20:10:21.380185+00:00",
+              "ended_utc": "2026-11-30T20:12:23.079905+00:00",
+              "seconds": 121.698487,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 2942.950704958,
+              "perf_counter_end": 3064.649191666
+            }
+          ],
+          "review": {
+            "verdict": "rejected",
+            "criterion": "Оракул",
+            "reason": "Тест рахує очікуване тією ж формулою, що й модуль, тому помилки в розрахунку не помітить.\naction: Беру готовий R-05: там те саме правило перевірено готовим числом.",
+            "action": "reuse",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "R-05",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 121.698487,
+            "saved_utc": "2026-11-30T20:12:23.079957+00:00"
+          },
+          "rewrite": {
+            "status": "reused_existing",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": "R-05"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-18",
+      "name": "test_partial_allowance_fully_exhausted_equals_full_spread",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T20:12:26.360427+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Якщо ліміт уже вичерпано, частковий режим має рахувати спред так само, як звичайний. Тест це перевіряє.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T20:12:26.360446+00:00",
+              "ended_utc": "2026-11-30T20:13:49.173746+00:00",
+              "seconds": 82.81246,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 3067.929707458,
+              "perf_counter_end": 3150.742167875
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Якщо ліміт уже вичерпано, частковий режим має рахувати спред так само, як звичайний. Тест це перевіряє.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 82.81246,
+            "saved_utc": "2026-11-30T20:13:49.173801+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-19",
+      "name": "test_partial_allowance_flag_irrelevant_within_limit",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T20:13:51.886569+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Якщо сума в межах ліміту, частковий режим теж не бере спреду. Тест це перевіряє, а такого випадку ще не було.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T20:13:51.886606+00:00",
+              "ended_utc": "2026-11-30T20:14:44.953096+00:00",
+              "seconds": 53.065947,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 3153.455011125,
+              "perf_counter_end": 3206.52095775
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Якщо сума в межах ліміту, частковий режим теж не бере спреду. Тест це перевіряє, а такого випадку ще не було.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 53.065947,
+            "saved_utc": "2026-11-30T20:14:44.953150+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-20",
+      "name": "test_as_dict_rounds_floats_and_keeps_other_types",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T20:14:51.106340+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Тест перевіряє, що as_dict округлює числа до 6 знаків, а текст і True лишає як є. Очікування — готові числа, а as_dict ще ніхто не перевіряв.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T20:14:51.106355+00:00",
+              "ended_utc": "2026-11-30T20:16:57.646032+00:00",
+              "seconds": 126.538397,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 3212.674163125,
+              "perf_counter_end": 3339.212559875
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "Тест перевіряє, що as_dict округлює числа до 6 знаків, а текст і True лишає як є. Очікування — готові числа, а as_dict ще ніхто не перевіряв.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 126.538397,
+            "saved_utc": "2026-11-30T20:16:57.646098+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-21",
+      "name": "test_transfer_fee_unknown_type",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T20:17:00.712316+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "евідомий тип переказу дає помилку ValueError «Unknown transfer type». Функцію transfer_fee ще ніхто не перевіряв, тому це новий випадок.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T20:17:00.712342+00:00",
+              "ended_utc": "2026-11-30T20:17:30.935373+00:00",
+              "seconds": 30.222702,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 3342.2788535,
+              "perf_counter_end": 3372.501555833
+            }
+          ],
+          "review": {
+            "verdict": "accepted",
+            "criterion": "",
+            "reason": "евідомий тип переказу дає помилку ValueError «Unknown transfer type». Функцію transfer_fee ще ніхто не перевіряв, тому це новий випадок.",
+            "action": "keep",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 30.222702,
+            "saved_utc": "2026-11-30T20:17:30.935487+00:00"
+          },
+          "rewrite": {
+            "status": "not_written",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-22",
+      "name": "test_transfer_fee_formula",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T20:17:36.648604+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "rejected",
+            "criterion": "Оракул",
+            "reason": "Комісії тест бере з таблиці самого модуля і рахує тією ж формулою, тому помилки в таблиці не помітить.",
+            "action": "reuse",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "R-03",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T20:17:36.648631+00:00",
+              "ended_utc": "2026-11-30T20:19:07.237236+00:00",
+              "seconds": 90.587673,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 3378.214780125,
+              "perf_counter_end": 3468.802452791
+            }
+          ],
+          "review": {
+            "verdict": "rejected",
+            "criterion": "Оракул",
+            "reason": "Комісії тест бере з таблиці самого модуля і рахує тією ж формулою, тому помилки в таблиці не помітить.",
+            "action": "reuse",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "R-03",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 90.587673,
+            "saved_utc": "2026-11-30T20:19:07.237365+00:00"
+          },
+          "rewrite": {
+            "status": "reused_existing",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": "R-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-23",
+      "name": "test_transfer_fee_zero_amount_is_flat_only",
+      "attempts": [
+        {
+          "number": 1,
+          "created_utc": "2026-11-30T20:19:13.077138+00:00",
+          "status": "complete",
+          "draft": {
+            "verdict": "rejected",
+            "criterion": "Оракул",
+            "reason": "Очікувану комісію тест бере з таблиці самого модуля. До того ж перший тип — internal, де комісія 0, тож 0 = 0 нічого не перевіряє.",
+            "action": "reuse",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "R-04",
+            "no_new_writing": true,
+            "gap": "",
+            "blind_spot": "",
+            "rewrite_code": "",
+            "rewrite_note": ""
+          },
+          "intervals": [
+            {
+              "phase": "review",
+              "started_utc": "2026-11-30T20:19:13.077180+00:00",
+              "ended_utc": "2026-11-30T20:20:35.389528+00:00",
+              "seconds": 82.311507,
+              "status": "measured",
+              "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6",
+              "pid": 28857,
+              "perf_counter_start": 3474.642364166,
+              "perf_counter_end": 3556.953870666
+            }
+          ],
+          "review": {
+            "verdict": "rejected",
+            "criterion": "Оракул",
+            "reason": "Очікувану комісію тест бере з таблиці самого модуля. До того ж перший тип — internal, де комісія 0, тож 0 = 0 нічого не перевіряє.",
+            "action": "reuse",
+            "action_details": "",
+            "assistance": "Асистент створив форму та пояснив порядок роботи.",
+            "reuse_id": "R-04",
+            "gap": "",
+            "blind_spot": "",
+            "review_seconds": 82.311507,
+            "saved_utc": "2026-11-30T20:20:35.389585+00:00"
+          },
+          "rewrite": {
+            "status": "reused_existing",
+            "seconds": 0.0,
+            "minutes": 0.0,
+            "explicit_no_new_writing": true,
+            "reuse_id": "R-04"
+          }
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "sequence": 1,
+      "utc": "2026-11-30T19:08:18.249174+00:00",
+      "kind": "create",
+      "process_id": "9436610c0947465fabbdb89deee2094d"
+    },
+    {
+      "sequence": 2,
+      "utc": "2026-11-30T19:21:06.303400+00:00",
+      "kind": "server_shutdown"
+    },
+    {
+      "sequence": 3,
+      "utc": "2026-11-30T19:21:18.540123+00:00",
+      "kind": "resume",
+      "process_id": "205fa85e5b564a3a8c0d9b2994dd76e6"
+    },
+    {
+      "sequence": 4,
+      "utc": "2026-11-30T19:21:54.361567+00:00",
+      "kind": "export_requested",
+      "final": false
+    },
+    {
+      "sequence": 5,
+      "utc": "2026-11-30T19:21:54.364616+00:00",
+      "kind": "export_created",
+      "filename": "l11-review-remediation-20261130-202154-a2ebab.zip"
+    },
+    {
+      "sequence": 6,
+      "utc": "2026-11-30T19:22:15.626311+00:00",
+      "kind": "export_requested",
+      "final": false
+    },
+    {
+      "sequence": 7,
+      "utc": "2026-11-30T19:22:15.629780+00:00",
+      "kind": "export_created",
+      "filename": "l11-review-remediation-20261130-202215-7624ee.zip"
+    },
+    {
+      "sequence": 8,
+      "utc": "2026-11-30T19:22:31.229957+00:00",
+      "kind": "export_requested",
+      "final": false
+    },
+    {
+      "sequence": 9,
+      "utc": "2026-11-30T19:22:31.233478+00:00",
+      "kind": "export_created",
+      "filename": "l11-review-remediation-20261130-202231-db3f10.zip"
+    },
+    {
+      "sequence": 10,
+      "utc": "2026-11-30T19:23:13.811884+00:00",
+      "kind": "export_requested",
+      "final": false
+    },
+    {
+      "sequence": 11,
+      "utc": "2026-11-30T19:23:13.813544+00:00",
+      "kind": "export_created",
+      "filename": "l11-review-remediation-20261130-202313-1b9f99.zip"
+    },
+    {
+      "sequence": 12,
+      "utc": "2026-11-30T19:25:25.903758+00:00",
+      "kind": "participant_declaration"
+    },
+    {
+      "sequence": 13,
+      "utc": "2026-11-30T19:25:25.903840+00:00",
+      "kind": "timer_start",
+      "id": "G-01",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 14,
+      "utc": "2026-11-30T19:32:46.377777+00:00",
+      "kind": "timer_stop",
+      "id": "G-01",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 440.467458
+    },
+    {
+      "sequence": 15,
+      "utc": "2026-11-30T19:32:46.377803+00:00",
+      "kind": "review_saved",
+      "id": "G-01",
+      "attempt": 1
+    },
+    {
+      "sequence": 16,
+      "utc": "2026-11-30T19:32:54.510137+00:00",
+      "kind": "timer_start",
+      "id": "G-01",
+      "phase": "rewrite",
+      "attempt": 1
+    },
+    {
+      "sequence": 17,
+      "utc": "2026-11-30T19:36:36.827325+00:00",
+      "kind": "timer_stop",
+      "id": "G-01",
+      "phase": "rewrite",
+      "attempt": 1,
+      "seconds": 222.313877
+    },
+    {
+      "sequence": 18,
+      "utc": "2026-11-30T19:36:36.827354+00:00",
+      "kind": "rewrite_saved",
+      "id": "G-01",
+      "attempt": 1
+    },
+    {
+      "sequence": 19,
+      "utc": "2026-11-30T19:36:44.326893+00:00",
+      "kind": "next",
+      "id": "G-02"
+    },
+    {
+      "sequence": 20,
+      "utc": "2026-11-30T19:36:47.151977+00:00",
+      "kind": "timer_start",
+      "id": "G-02",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 21,
+      "utc": "2026-11-30T19:38:27.348895+00:00",
+      "kind": "timer_stop",
+      "id": "G-02",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 100.195412
+    },
+    {
+      "sequence": 22,
+      "utc": "2026-11-30T19:38:27.348922+00:00",
+      "kind": "review_saved",
+      "id": "G-02",
+      "attempt": 1
+    },
+    {
+      "sequence": 23,
+      "utc": "2026-11-30T19:38:32.091042+00:00",
+      "kind": "next",
+      "id": "G-03"
+    },
+    {
+      "sequence": 24,
+      "utc": "2026-11-30T19:38:35.338733+00:00",
+      "kind": "timer_start",
+      "id": "G-03",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 25,
+      "utc": "2026-11-30T19:39:46.640733+00:00",
+      "kind": "timer_stop",
+      "id": "G-03",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 71.300936
+    },
+    {
+      "sequence": 26,
+      "utc": "2026-11-30T19:39:46.640761+00:00",
+      "kind": "review_saved",
+      "id": "G-03",
+      "attempt": 1
+    },
+    {
+      "sequence": 27,
+      "utc": "2026-11-30T19:39:51.609329+00:00",
+      "kind": "next",
+      "id": "G-04"
+    },
+    {
+      "sequence": 28,
+      "utc": "2026-11-30T19:39:53.394531+00:00",
+      "kind": "timer_start",
+      "id": "G-04",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 29,
+      "utc": "2026-11-30T19:41:21.645141+00:00",
+      "kind": "timer_stop",
+      "id": "G-04",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 88.249195
+    },
+    {
+      "sequence": 30,
+      "utc": "2026-11-30T19:41:21.645189+00:00",
+      "kind": "review_saved",
+      "id": "G-04",
+      "attempt": 1
+    },
+    {
+      "sequence": 31,
+      "utc": "2026-11-30T19:41:24.152434+00:00",
+      "kind": "next",
+      "id": "G-05"
+    },
+    {
+      "sequence": 32,
+      "utc": "2026-11-30T19:41:26.178542+00:00",
+      "kind": "timer_start",
+      "id": "G-05",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 33,
+      "utc": "2026-11-30T19:46:46.726350+00:00",
+      "kind": "timer_stop",
+      "id": "G-05",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 320.560477
+    },
+    {
+      "sequence": 34,
+      "utc": "2026-11-30T19:46:46.726376+00:00",
+      "kind": "review_saved",
+      "id": "G-05",
+      "attempt": 1
+    },
+    {
+      "sequence": 35,
+      "utc": "2026-11-30T19:46:49.767962+00:00",
+      "kind": "next",
+      "id": "G-06"
+    },
+    {
+      "sequence": 36,
+      "utc": "2026-11-30T19:46:51.832253+00:00",
+      "kind": "timer_start",
+      "id": "G-06",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 37,
+      "utc": "2026-11-30T19:47:57.269049+00:00",
+      "kind": "timer_stop",
+      "id": "G-06",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 65.436119
+    },
+    {
+      "sequence": 38,
+      "utc": "2026-11-30T19:47:57.269084+00:00",
+      "kind": "review_saved",
+      "id": "G-06",
+      "attempt": 1
+    },
+    {
+      "sequence": 39,
+      "utc": "2026-11-30T19:48:01.580674+00:00",
+      "kind": "next",
+      "id": "G-07"
+    },
+    {
+      "sequence": 40,
+      "utc": "2026-11-30T19:48:02.837418+00:00",
+      "kind": "timer_start",
+      "id": "G-07",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 41,
+      "utc": "2026-11-30T19:49:42.753990+00:00",
+      "kind": "timer_stop",
+      "id": "G-07",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 99.915471
+    },
+    {
+      "sequence": 42,
+      "utc": "2026-11-30T19:49:42.754036+00:00",
+      "kind": "review_saved",
+      "id": "G-07",
+      "attempt": 1
+    },
+    {
+      "sequence": 43,
+      "utc": "2026-11-30T19:49:44.666914+00:00",
+      "kind": "next",
+      "id": "G-08"
+    },
+    {
+      "sequence": 44,
+      "utc": "2026-11-30T19:49:46.267804+00:00",
+      "kind": "timer_start",
+      "id": "G-08",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 45,
+      "utc": "2026-11-30T19:50:49.938684+00:00",
+      "kind": "timer_stop",
+      "id": "G-08",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 63.670127
+    },
+    {
+      "sequence": 46,
+      "utc": "2026-11-30T19:50:49.938736+00:00",
+      "kind": "review_saved",
+      "id": "G-08",
+      "attempt": 1
+    },
+    {
+      "sequence": 47,
+      "utc": "2026-11-30T19:50:52.452515+00:00",
+      "kind": "next",
+      "id": "G-09"
+    },
+    {
+      "sequence": 48,
+      "utc": "2026-11-30T19:50:53.658978+00:00",
+      "kind": "timer_start",
+      "id": "G-09",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 49,
+      "utc": "2026-11-30T19:53:25.018202+00:00",
+      "kind": "timer_stop",
+      "id": "G-09",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 151.357671
+    },
+    {
+      "sequence": 50,
+      "utc": "2026-11-30T19:53:25.018226+00:00",
+      "kind": "review_saved",
+      "id": "G-09",
+      "attempt": 1
+    },
+    {
+      "sequence": 51,
+      "utc": "2026-11-30T19:53:28.868608+00:00",
+      "kind": "next",
+      "id": "G-10"
+    },
+    {
+      "sequence": 52,
+      "utc": "2026-11-30T19:53:31.237726+00:00",
+      "kind": "timer_start",
+      "id": "G-10",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 53,
+      "utc": "2026-11-30T19:54:26.996868+00:00",
+      "kind": "timer_stop",
+      "id": "G-10",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 55.75823
+    },
+    {
+      "sequence": 54,
+      "utc": "2026-11-30T19:54:26.996922+00:00",
+      "kind": "review_saved",
+      "id": "G-10",
+      "attempt": 1
+    },
+    {
+      "sequence": 55,
+      "utc": "2026-11-30T19:54:28.542077+00:00",
+      "kind": "next",
+      "id": "G-11"
+    },
+    {
+      "sequence": 56,
+      "utc": "2026-11-30T19:54:30.288959+00:00",
+      "kind": "timer_start",
+      "id": "G-11",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 57,
+      "utc": "2026-11-30T19:58:04.018968+00:00",
+      "kind": "timer_stop",
+      "id": "G-11",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 213.727845
+    },
+    {
+      "sequence": 58,
+      "utc": "2026-11-30T19:58:04.018989+00:00",
+      "kind": "review_saved",
+      "id": "G-11",
+      "attempt": 1
+    },
+    {
+      "sequence": 59,
+      "utc": "2026-11-30T19:58:05.815501+00:00",
+      "kind": "next",
+      "id": "G-12"
+    },
+    {
+      "sequence": 60,
+      "utc": "2026-11-30T19:58:07.216664+00:00",
+      "kind": "timer_start",
+      "id": "G-12",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 61,
+      "utc": "2026-11-30T20:00:16.921434+00:00",
+      "kind": "timer_stop",
+      "id": "G-12",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 129.703382
+    },
+    {
+      "sequence": 62,
+      "utc": "2026-11-30T20:00:16.921480+00:00",
+      "kind": "review_saved",
+      "id": "G-12",
+      "attempt": 1
+    },
+    {
+      "sequence": 63,
+      "utc": "2026-11-30T20:00:19.547453+00:00",
+      "kind": "next",
+      "id": "G-13"
+    },
+    {
+      "sequence": 64,
+      "utc": "2026-11-30T20:00:21.036249+00:00",
+      "kind": "timer_start",
+      "id": "G-13",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 65,
+      "utc": "2026-11-30T20:02:34.626827+00:00",
+      "kind": "timer_stop",
+      "id": "G-13",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 133.589226
+    },
+    {
+      "sequence": 66,
+      "utc": "2026-11-30T20:02:34.626840+00:00",
+      "kind": "review_saved",
+      "id": "G-13",
+      "attempt": 1
+    },
+    {
+      "sequence": 67,
+      "utc": "2026-11-30T20:02:36.176982+00:00",
+      "kind": "next",
+      "id": "G-14"
+    },
+    {
+      "sequence": 68,
+      "utc": "2026-11-30T20:02:41.822823+00:00",
+      "kind": "timer_start",
+      "id": "G-14",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 69,
+      "utc": "2026-11-30T20:06:40.578242+00:00",
+      "kind": "timer_stop",
+      "id": "G-14",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 238.752991
+    },
+    {
+      "sequence": 70,
+      "utc": "2026-11-30T20:06:40.578270+00:00",
+      "kind": "review_saved",
+      "id": "G-14",
+      "attempt": 1
+    },
+    {
+      "sequence": 71,
+      "utc": "2026-11-30T20:06:42.758386+00:00",
+      "kind": "next",
+      "id": "G-15"
+    },
+    {
+      "sequence": 72,
+      "utc": "2026-11-30T20:06:43.950566+00:00",
+      "kind": "timer_start",
+      "id": "G-15",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 73,
+      "utc": "2026-11-30T20:08:13.460986+00:00",
+      "kind": "timer_stop",
+      "id": "G-15",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 89.509492
+    },
+    {
+      "sequence": 74,
+      "utc": "2026-11-30T20:08:13.461019+00:00",
+      "kind": "review_saved",
+      "id": "G-15",
+      "attempt": 1
+    },
+    {
+      "sequence": 75,
+      "utc": "2026-11-30T20:08:15.352275+00:00",
+      "kind": "next",
+      "id": "G-16"
+    },
+    {
+      "sequence": 76,
+      "utc": "2026-11-30T20:08:16.873536+00:00",
+      "kind": "timer_start",
+      "id": "G-16",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 77,
+      "utc": "2026-11-30T20:10:18.700726+00:00",
+      "kind": "timer_stop",
+      "id": "G-16",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 121.825877
+    },
+    {
+      "sequence": 78,
+      "utc": "2026-11-30T20:10:18.700755+00:00",
+      "kind": "review_saved",
+      "id": "G-16",
+      "attempt": 1
+    },
+    {
+      "sequence": 79,
+      "utc": "2026-11-30T20:10:20.366599+00:00",
+      "kind": "next",
+      "id": "G-17"
+    },
+    {
+      "sequence": 80,
+      "utc": "2026-11-30T20:10:21.380199+00:00",
+      "kind": "timer_start",
+      "id": "G-17",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 81,
+      "utc": "2026-11-30T20:12:23.079938+00:00",
+      "kind": "timer_stop",
+      "id": "G-17",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 121.698487
+    },
+    {
+      "sequence": 82,
+      "utc": "2026-11-30T20:12:23.079966+00:00",
+      "kind": "review_saved",
+      "id": "G-17",
+      "attempt": 1
+    },
+    {
+      "sequence": 83,
+      "utc": "2026-11-30T20:12:24.459846+00:00",
+      "kind": "next",
+      "id": "G-18"
+    },
+    {
+      "sequence": 84,
+      "utc": "2026-11-30T20:12:26.360452+00:00",
+      "kind": "timer_start",
+      "id": "G-18",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 85,
+      "utc": "2026-11-30T20:13:49.173783+00:00",
+      "kind": "timer_stop",
+      "id": "G-18",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 82.81246
+    },
+    {
+      "sequence": 86,
+      "utc": "2026-11-30T20:13:49.173810+00:00",
+      "kind": "review_saved",
+      "id": "G-18",
+      "attempt": 1
+    },
+    {
+      "sequence": 87,
+      "utc": "2026-11-30T20:13:50.694167+00:00",
+      "kind": "next",
+      "id": "G-19"
+    },
+    {
+      "sequence": 88,
+      "utc": "2026-11-30T20:13:51.886618+00:00",
+      "kind": "timer_start",
+      "id": "G-19",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 89,
+      "utc": "2026-11-30T20:14:44.953131+00:00",
+      "kind": "timer_stop",
+      "id": "G-19",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 53.065947
+    },
+    {
+      "sequence": 90,
+      "utc": "2026-11-30T20:14:44.953159+00:00",
+      "kind": "review_saved",
+      "id": "G-19",
+      "attempt": 1
+    },
+    {
+      "sequence": 91,
+      "utc": "2026-11-30T20:14:50.089364+00:00",
+      "kind": "next",
+      "id": "G-20"
+    },
+    {
+      "sequence": 92,
+      "utc": "2026-11-30T20:14:51.106361+00:00",
+      "kind": "timer_start",
+      "id": "G-20",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 93,
+      "utc": "2026-11-30T20:16:57.646074+00:00",
+      "kind": "timer_stop",
+      "id": "G-20",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 126.538397
+    },
+    {
+      "sequence": 94,
+      "utc": "2026-11-30T20:16:57.646108+00:00",
+      "kind": "review_saved",
+      "id": "G-20",
+      "attempt": 1
+    },
+    {
+      "sequence": 95,
+      "utc": "2026-11-30T20:16:59.785255+00:00",
+      "kind": "next",
+      "id": "G-21"
+    },
+    {
+      "sequence": 96,
+      "utc": "2026-11-30T20:17:00.712357+00:00",
+      "kind": "timer_start",
+      "id": "G-21",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 97,
+      "utc": "2026-11-30T20:17:30.935453+00:00",
+      "kind": "timer_stop",
+      "id": "G-21",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 30.222702
+    },
+    {
+      "sequence": 98,
+      "utc": "2026-11-30T20:17:30.935499+00:00",
+      "kind": "review_saved",
+      "id": "G-21",
+      "attempt": 1
+    },
+    {
+      "sequence": 99,
+      "utc": "2026-11-30T20:17:35.412589+00:00",
+      "kind": "next",
+      "id": "G-22"
+    },
+    {
+      "sequence": 100,
+      "utc": "2026-11-30T20:17:36.648644+00:00",
+      "kind": "timer_start",
+      "id": "G-22",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 101,
+      "utc": "2026-11-30T20:19:07.237316+00:00",
+      "kind": "timer_stop",
+      "id": "G-22",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 90.587673
+    },
+    {
+      "sequence": 102,
+      "utc": "2026-11-30T20:19:07.237378+00:00",
+      "kind": "review_saved",
+      "id": "G-22",
+      "attempt": 1
+    },
+    {
+      "sequence": 103,
+      "utc": "2026-11-30T20:19:10.420051+00:00",
+      "kind": "next",
+      "id": "G-23"
+    },
+    {
+      "sequence": 104,
+      "utc": "2026-11-30T20:19:13.077197+00:00",
+      "kind": "timer_start",
+      "id": "G-23",
+      "phase": "review",
+      "attempt": 1
+    },
+    {
+      "sequence": 105,
+      "utc": "2026-11-30T20:20:35.389565+00:00",
+      "kind": "timer_stop",
+      "id": "G-23",
+      "phase": "review",
+      "attempt": 1,
+      "seconds": 82.311507
+    },
+    {
+      "sequence": 106,
+      "utc": "2026-11-30T20:20:35.389594+00:00",
+      "kind": "review_saved",
+      "id": "G-23",
+      "attempt": 1
+    },
+    {
+      "sequence": 107,
+      "utc": "2026-11-30T20:20:39.818456+00:00",
+      "kind": "export_requested",
+      "final": false
+    },
+    {
+      "sequence": 108,
+      "utc": "2026-11-30T20:20:39.821895+00:00",
+      "kind": "export_created",
+      "filename": "l11-review-remediation-20261130-212039-120ccb.zip"
+    },
+    {
+      "sequence": 109,
+      "utc": "2026-11-30T20:21:17.439544+00:00",
+      "kind": "export_requested",
+      "final": false
+    },
+    {
+      "sequence": 110,
+      "utc": "2026-11-30T20:21:17.444695+00:00",
+      "kind": "export_created",
+      "filename": "l11-review-remediation-20261130-212117-5e8957.zip"
+    }
+  ],
+  "exports": [
+    {
+      "utc": "2026-11-30T19:21:54.364467+00:00",
+      "filename": "l11-review-remediation-20261130-202154-a2ebab.zip",
+      "cost_complete": false
+    },
+    {
+      "utc": "2026-11-30T19:22:15.629664+00:00",
+      "filename": "l11-review-remediation-20261130-202215-7624ee.zip",
+      "cost_complete": false
+    },
+    {
+      "utc": "2026-11-30T19:22:31.233366+00:00",
+      "filename": "l11-review-remediation-20261130-202231-db3f10.zip",
+      "cost_complete": false
+    },
+    {
+      "utc": "2026-11-30T19:23:13.813481+00:00",
+      "filename": "l11-review-remediation-20261130-202313-1b9f99.zip",
+      "cost_complete": false
+    },
+    {
+      "utc": "2026-11-30T20:20:39.821782+00:00",
+      "filename": "l11-review-remediation-20261130-212039-120ccb.zip",
+      "cost_complete": true
+    },
+    {
+      "utc": "2026-11-30T20:21:17.444565+00:00",
+      "filename": "l11-review-remediation-20261130-212117-5e8957.zip",
+      "cost_complete": true
+    }
+  ],
+  "updated_utc": "2026-11-30T20:21:17.444698+00:00",
+  "effort_summary": {
+    "items": [
+      {
+        "id": "G-01",
+        "known_review_seconds": 440.467458,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 222.313877,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 440.467458
+      },
+      {
+        "id": "G-02",
+        "known_review_seconds": 100.195412,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 100.195412
+      },
+      {
+        "id": "G-03",
+        "known_review_seconds": 71.300936,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 71.300936
+      },
+      {
+        "id": "G-04",
+        "known_review_seconds": 88.249195,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 88.249195
+      },
+      {
+        "id": "G-05",
+        "known_review_seconds": 320.560477,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 320.560477
+      },
+      {
+        "id": "G-06",
+        "known_review_seconds": 65.436119,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 65.436119
+      },
+      {
+        "id": "G-07",
+        "known_review_seconds": 99.915471,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 99.915471
+      },
+      {
+        "id": "G-08",
+        "known_review_seconds": 63.670127,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 63.670127
+      },
+      {
+        "id": "G-09",
+        "known_review_seconds": 151.357671,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 151.357671
+      },
+      {
+        "id": "G-10",
+        "known_review_seconds": 55.75823,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 55.75823
+      },
+      {
+        "id": "G-11",
+        "known_review_seconds": 213.727845,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 213.727845
+      },
+      {
+        "id": "G-12",
+        "known_review_seconds": 129.703382,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 129.703382
+      },
+      {
+        "id": "G-13",
+        "known_review_seconds": 133.589226,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 133.589226
+      },
+      {
+        "id": "G-14",
+        "known_review_seconds": 238.752991,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 238.752991
+      },
+      {
+        "id": "G-15",
+        "known_review_seconds": 89.509492,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 89.509492
+      },
+      {
+        "id": "G-16",
+        "known_review_seconds": 121.825877,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 121.825877
+      },
+      {
+        "id": "G-17",
+        "known_review_seconds": 121.698487,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 121.698487
+      },
+      {
+        "id": "G-18",
+        "known_review_seconds": 82.81246,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 82.81246
+      },
+      {
+        "id": "G-19",
+        "known_review_seconds": 53.065947,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 53.065947
+      },
+      {
+        "id": "G-20",
+        "known_review_seconds": 126.538397,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 126.538397
+      },
+      {
+        "id": "G-21",
+        "known_review_seconds": 30.222702,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 30.222702
+      },
+      {
+        "id": "G-22",
+        "known_review_seconds": 90.587673,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 90.587673
+      },
+      {
+        "id": "G-23",
+        "known_review_seconds": 82.311507,
+        "unknown_review_interval_count": 0,
+        "known_rewrite_seconds": 0,
+        "unknown_rewrite_interval_count": 0,
+        "final_review_seconds": 82.311507
+      }
+    ],
+    "reviews_complete": true,
+    "cost_complete": true,
+    "total_known_review_seconds": 2971.257082,
+    "total_known_rewrite_seconds": 222.313877,
+    "note": "All attempts count as effort. Unknown intervals prevent complete cost; pending is never zero."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source_commit": "c814e85ddc31a30a64ce75a94f8f09948bf32437",
+  "source_binding": "Six SHA-256 hashes; native HEAD is not an equality gate.",
+  "sha256": {
+    "tests/generated/test_fx_generated.py": "c16d65d160ec625c7dae8b904a8b358d12b82796341ab35f763e09370c19433f",
+    "tests/manual/test_fx_manual.py": "728ba77b0c4ea4c05cdd8bc6102bddcf2f112c0532d11bdfbf6e769e7be480f1",
+    "prompts/review-criteria.md": "eba3b925342960f6df6ba09a128f00771ddf500d1719328c417c42be80f57bb8",
+    "tests/rewritten/test_fx_rewritten.py": "fa1f65b27da0fb629b7059b884aa823ce0263f26ba12d9a83b909c729b762628",
+    "app/engines/fx.py": "b0a2262dc6b3da959bb9b87cdd9ee3a2f77447b6d4eb04ba78dd206cd88e51b2",
+    "app/engines/policy.py": "a1d17a111bb57181d065cd3f0f388ba62c68ed808c0fb7664090f1a2c11a8f91"
+  },
+  "verified_utc": "2026-11-30T20:21:17.452097+00:00"
+}

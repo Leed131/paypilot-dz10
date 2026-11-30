@@ -1,0 +1,140 @@
+[
+  {
+    "id": "G-01",
+    "name": "test_mid_rate_is_ratio_of_eur_rates",
+    "line": 24,
+    "code": "def test_mid_rate_is_ratio_of_eur_rates():\n    expected = policy.RATES_TO_EUR[CUR_A] / policy.RATES_TO_EUR[CUR_B]\n    assert fx.mid_rate(CUR_A, CUR_B) == pytest.approx(expected)\n"
+  },
+  {
+    "id": "G-02",
+    "name": "test_mid_rate_same_currency_is_one",
+    "line": 29,
+    "code": "def test_mid_rate_same_currency_is_one():\n    assert fx.mid_rate(CUR_A, CUR_A) == pytest.approx(1.0)\n"
+  },
+  {
+    "id": "G-03",
+    "name": "test_mid_rate_inverse_pair",
+    "line": 33,
+    "code": "def test_mid_rate_inverse_pair():\n    assert fx.mid_rate(CUR_A, CUR_B) * fx.mid_rate(CUR_B, CUR_A) == pytest.approx(1.0)\n"
+  },
+  {
+    "id": "G-04",
+    "name": "test_mid_rate_unknown_from_currency",
+    "line": 37,
+    "code": "def test_mid_rate_unknown_from_currency():\n    with pytest.raises(ValueError, match=\"Unknown currency: XXX\"):\n        fx.mid_rate(\"XXX\", CUR_A)\n"
+  },
+  {
+    "id": "G-05",
+    "name": "test_mid_rate_unknown_to_currency",
+    "line": 42,
+    "code": "def test_mid_rate_unknown_to_currency():\n    with pytest.raises(ValueError, match=\"Unknown currency: YYY\"):\n        fx.mid_rate(CUR_A, \"YYY\")\n"
+  },
+  {
+    "id": "G-06",
+    "name": "test_quote_unknown_tier",
+    "line": 49,
+    "code": "def test_quote_unknown_tier():\n    with pytest.raises(ValueError, match=\"Unknown tier\"):\n        fx.quote(100, CUR_A, CUR_B, \"no-such-tier\")\n"
+  },
+  {
+    "id": "G-07",
+    "name": "test_quote_unknown_currency",
+    "line": 54,
+    "code": "def test_quote_unknown_currency():\n    with pytest.raises(ValueError, match=\"Unknown currency\"):\n        fx.quote(100, \"XXX\", CUR_B, TIER)\n"
+  },
+  {
+    "id": "G-08",
+    "name": "test_quote_within_allowance_has_no_spread",
+    "line": 61,
+    "code": "def test_quote_within_allowance_has_no_spread():\n    amount = _amount_in(CUR_A, ALLOWANCE / 2)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER)\n    assert q.allowance_applied is True\n    assert q.spread_pct == 0.0\n    assert q.spread_amount == 0.0\n    assert q.final_amount == pytest.approx(q.gross_amount)\n    assert q.gross_amount == pytest.approx(amount * fx.mid_rate(CUR_A, CUR_B))\n"
+  },
+  {
+    "id": "G-09",
+    "name": "test_quote_exactly_at_allowance_boundary_is_within",
+    "line": 71,
+    "code": "def test_quote_exactly_at_allowance_boundary_is_within():\n    amount = _amount_in(CUR_A, ALLOWANCE)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER)\n    # допускаємо похибку float: сума рівно на межі має вважатися в ліміті\n    if policy.to_eur(amount, CUR_A) <= ALLOWANCE:\n        assert q.allowance_applied is True\n        assert q.spread_pct == 0.0\n"
+  },
+  {
+    "id": "G-10",
+    "name": "test_quote_zero_amount",
+    "line": 80,
+    "code": "def test_quote_zero_amount():\n    q = fx.quote(0, CUR_A, CUR_B, TIER)\n    assert q.allowance_applied is True\n    assert q.gross_amount == 0\n    assert q.final_amount == 0\n"
+  },
+  {
+    "id": "G-11",
+    "name": "test_quote_fields_echo_inputs",
+    "line": 87,
+    "code": "def test_quote_fields_echo_inputs():\n    q = fx.quote(10, CUR_A, CUR_B, TIER, allowance_used_eur=1.5)\n    assert q.from_currency == CUR_A\n    assert q.to_currency == CUR_B\n    assert q.amount == 10\n    assert q.tier == TIER\n    assert q.allowance_total_eur == ALLOWANCE\n    assert q.allowance_used_before_eur == 1.5\n    assert q.mid_rate == pytest.approx(fx.mid_rate(CUR_A, CUR_B))\n"
+  },
+  {
+    "id": "G-12",
+    "name": "test_quote_over_allowance_charges_tier_spread",
+    "line": 100,
+    "code": "def test_quote_over_allowance_charges_tier_spread():\n    amount = _amount_in(CUR_A, ALLOWANCE * 2 + 100)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER)\n    assert q.allowance_applied is False\n    assert q.spread_pct == policy.FX_SPREAD_PCT[TIER]\n    assert q.spread_amount == pytest.approx(q.gross_amount * q.spread_pct / 100)\n    assert q.final_amount == pytest.approx(q.gross_amount - q.spread_amount)\n"
+  },
+  {
+    "id": "G-13",
+    "name": "test_quote_used_allowance_pushes_over_limit",
+    "line": 109,
+    "code": "def test_quote_used_allowance_pushes_over_limit():\n    amount = _amount_in(CUR_A, 10)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER, allowance_used_eur=ALLOWANCE)\n    assert q.allowance_applied is False\n    assert q.spread_pct == policy.FX_SPREAD_PCT[TIER]\n"
+  },
+  {
+    "id": "G-14",
+    "name": "test_quote_spread_override_applies_when_over_limit",
+    "line": 116,
+    "code": "def test_quote_spread_override_applies_when_over_limit():\n    amount = _amount_in(CUR_A, ALLOWANCE + 100)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER, spread_pct_override=2.5)\n    assert q.spread_pct == 2.5\n    assert q.spread_amount == pytest.approx(q.gross_amount * 0.025)\n"
+  },
+  {
+    "id": "G-15",
+    "name": "test_quote_spread_override_ignored_within_limit",
+    "line": 123,
+    "code": "def test_quote_spread_override_ignored_within_limit():\n    amount = _amount_in(CUR_A, ALLOWANCE / 2)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER, spread_pct_override=5.0)\n    assert q.spread_pct == 0.0\n    assert q.spread_amount == 0.0\n"
+  },
+  {
+    "id": "G-16",
+    "name": "test_quote_spread_override_zero_is_respected",
+    "line": 130,
+    "code": "def test_quote_spread_override_zero_is_respected():\n    amount = _amount_in(CUR_A, ALLOWANCE + 100)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER, spread_pct_override=0.0)\n    assert q.spread_pct == 0.0\n    assert q.final_amount == pytest.approx(q.gross_amount)\n"
+  },
+  {
+    "id": "G-17",
+    "name": "test_partial_allowance_charges_only_excess",
+    "line": 139,
+    "code": "def test_partial_allowance_charges_only_excess():\n    used = ALLOWANCE / 2\n    remaining = ALLOWANCE - used\n    amount_eur = remaining + 100\n    amount = _amount_in(CUR_A, amount_eur)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER, allowance_used_eur=used,\n                 partial_allowance=True, spread_pct_override=1.0)\n    assert q.allowance_applied is False\n    real_eur = policy.to_eur(amount, CUR_A)\n    share = (real_eur - remaining) / real_eur\n    assert q.spread_amount == pytest.approx(q.gross_amount * share * 0.01)\n    # частковий спред менший за повний\n    full = fx.quote(amount, CUR_A, CUR_B, TIER, allowance_used_eur=used,\n                    spread_pct_override=1.0)\n    assert q.spread_amount < full.spread_amount\n"
+  },
+  {
+    "id": "G-18",
+    "name": "test_partial_allowance_fully_exhausted_equals_full_spread",
+    "line": 156,
+    "code": "def test_partial_allowance_fully_exhausted_equals_full_spread():\n    amount = _amount_in(CUR_A, 100)\n    kwargs = dict(allowance_used_eur=ALLOWANCE + 50, spread_pct_override=1.0)\n    partial = fx.quote(amount, CUR_A, CUR_B, TIER, partial_allowance=True, **kwargs)\n    full = fx.quote(amount, CUR_A, CUR_B, TIER, **kwargs)\n    assert partial.spread_amount == pytest.approx(full.spread_amount)\n"
+  },
+  {
+    "id": "G-19",
+    "name": "test_partial_allowance_flag_irrelevant_within_limit",
+    "line": 164,
+    "code": "def test_partial_allowance_flag_irrelevant_within_limit():\n    amount = _amount_in(CUR_A, ALLOWANCE / 4)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER, partial_allowance=True)\n    assert q.allowance_applied is True\n    assert q.spread_amount == 0.0\n"
+  },
+  {
+    "id": "G-20",
+    "name": "test_as_dict_rounds_floats_and_keeps_other_types",
+    "line": 173,
+    "code": "def test_as_dict_rounds_floats_and_keeps_other_types():\n    q = fx.FxQuote(\n        from_currency=\"A\", to_currency=\"B\", amount=1.123456789,\n        mid_rate=0.1234567891, tier=\"t\", spread_pct=0.0,\n        allowance_total_eur=1.0, allowance_used_before_eur=0.0,\n        allowance_applied=True, gross_amount=1.0, spread_amount=0.0,\n        final_amount=1.0)\n    d = q.as_dict()\n    assert d[\"amount\"] == 1.123457\n    assert d[\"mid_rate\"] == 0.123457\n    assert d[\"allowance_applied\"] is True\n    assert d[\"from_currency\"] == \"A\"\n    assert set(d) == set(q.__dataclass_fields__)\n"
+  },
+  {
+    "id": "G-21",
+    "name": "test_transfer_fee_unknown_type",
+    "line": 190,
+    "code": "def test_transfer_fee_unknown_type():\n    with pytest.raises(ValueError, match=\"Unknown transfer type\"):\n        fx.transfer_fee(100, \"no-such-type\")\n"
+  },
+  {
+    "id": "G-22",
+    "name": "test_transfer_fee_formula",
+    "line": 195,
+    "code": "@pytest.mark.parametrize(\"ttype\", list(policy.TRANSFER_FEES))\ndef test_transfer_fee_formula(ttype):\n    flat, pct = policy.TRANSFER_FEES[ttype]\n    res = fx.transfer_fee(250.0, ttype)\n    assert res[\"transfer_type\"] == ttype\n    assert res[\"amount_eur\"] == 250.0\n    assert res[\"flat_fee_eur\"] == flat\n    assert res[\"percent_fee\"] == pct\n    assert res[\"total_fee_eur\"] == round(flat + 250.0 * pct / 100.0, 2)\n"
+  },
+  {
+    "id": "G-23",
+    "name": "test_transfer_fee_zero_amount_is_flat_only",
+    "line": 206,
+    "code": "def test_transfer_fee_zero_amount_is_flat_only():\n    ttype = next(iter(policy.TRANSFER_FEES))\n    flat, _ = policy.TRANSFER_FEES[ttype]\n    assert fx.transfer_fee(0, ttype)[\"total_fee_eur\"] == round(flat, 2)\n"
+  }
+]

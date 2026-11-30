@@ -1,0 +1,8 @@
+{
+  "scope": "Captured G01 text only, temporary harness adds pytest/fx imports; frozen tests unchanged",
+  "environment": "assistant Linux host, not native Mac or Docker",
+  "exit_code": 0,
+  "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+  "stderr": "",
+  "code_from": "uploaded review-state.json itemsG01 finalrewrite"
+}

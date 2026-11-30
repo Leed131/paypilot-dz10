@@ -1,769 +1,1020 @@
 {
-  "schema_version": 1,
-  "status": "completed_records_reused_at_participant_direction",
-  "baseline_commit": "0a5283e21b6e20ca91627522170cf51af9eeed72",
+  "schema": "l11-confirmed-review-remediation-v1",
+  "status": "fresh_review_collected",
+  "source_commit": "c814e85ddc31a30a64ce75a94f8f09948bf32437",
   "generated_sha256": "c16d65d160ec625c7dae8b904a8b358d12b82796341ab35f763e09370c19433f",
-  "manual_sha256": "728ba77b0c4ea4c05cdd8bc6102bddcf2f112c0532d11bdfbf6e769e7be480f1",
-  "reuse_authorization": "Учасниця повідомила, що вже відповіла на ці тести, повторно перевірила відповіді й попросила завершити роботу без нових повторних запитань.",
-  "authorship_policy": "Це не 23 нові незалежні особисті рішення. Є 2 явно підтверджені поточні рішення і 21 повторно використаний попередній вердикт; пояснення адаптовано за допомогою AI. Нові хвилини не вигадуються.",
-  "time_policy": "88/27 хв залишаються історичними. Новий час звірки не повідомлено; жодного значення не вигадано. Невідомий час не прирівнюється до нуля.",
-  "historical_time_totals": {
-    "review_minutes": 88,
-    "rewrite_minutes": 27,
-    "record_count": 25,
-    "scope": "Попередній журнал із 25 записів, не поточні 23."
+  "source_sha256": {
+    "tests/generated/test_fx_generated.py": "c16d65d160ec625c7dae8b904a8b358d12b82796341ab35f763e09370c19433f",
+    "tests/manual/test_fx_manual.py": "728ba77b0c4ea4c05cdd8bc6102bddcf2f112c0532d11bdfbf6e769e7be480f1",
+    "prompts/review-criteria.md": "eba3b925342960f6df6ba09a128f00771ddf500d1719328c417c42be80f57bb8",
+    "tests/rewritten/test_fx_rewritten.py": "fa1f65b27da0fb629b7059b884aa823ce0263f26ba12d9a83b909c729b762628",
+    "app/engines/fx.py": "b0a2262dc6b3da959bb9b87cdd9ee3a2f77447b6d4eb04ba78dd206cd88e51b2",
+    "app/engines/policy.py": "a1d17a111bb57181d065cd3f0f388ba62c68ed808c0fb7664090f1a2c11a8f91"
   },
-  "totals": {
-    "records_with_verdict": 23,
-    "accepted": 18,
-    "rejected": 5,
-    "explicit_current_decisions": 2,
-    "historical_decisions_reused": 21,
-    "current_review_minutes": null,
-    "current_rewrite_minutes": null,
-    "unknown_current_review_time_records": 23,
-    "incomplete_attempts_with_unknown_time": false
+  "source_zip_sha256": "4cc0669f07b680d08b948726fec0530b5192f86808083a7abdee618dcf6f6bee",
+  "additional_frozen_inputs_sha256": {
+    "mutants.toml": "32b299268b8c4ed21dd34765c7c58c07a83fa3463663f7b489590f89af6730b3",
+    "prompts/generation-prompt.md": "c7092077d5b19799734408a48cceef060239e8b3a793e6440f9fbb32773fe166"
   },
-  "change_summary": [
-    "G-09: accepted від учасниці; точна повна сума без попереднього використання відрізняється станом входу від 900+100. If зазначено як прогалину рубрики; твердження про різні фактичні гілки не внесено.",
-    "G-10: accepted, залишити без змін і не переписувати — явне рішення учасниці; технічний текст допоміг сформулювати AI.",
-    "G-07: застаріле порівняння з F-08 замінено фактом відсутності quote unknown-currency у поточному baseline.",
-    "G-08: accepted збережено; новизну пояснено прямою перевіркою spread_pct=0 для обміну в межах ліміту, а не самою зміною тіру.",
-    "G-11: echo-вхід тепер amount=10 та used=1.5; застарілий gross-assert не приписано новому коду.",
-    "G-12: rejected за Оракул збережено; нового переписування немає, бо незалежне правило вже перевіряє M-02. Історичне R-02 лишається у файлі переписувань.",
-    "G-13: старий accepted збережено; перекриття з M-05 та суперечність щодо новизни явно зазначено, без автоматичної заміни людського вердикту.",
-    "G-16: виправлено старе твердження про два нульові літерали: другий assertion тепер final≈gross.",
-    "G-17: пояснення оновлено для override=1.0 і вхідного стану used=250, amount_eur=350; R-05 є спорідненою перевіркою, а не точною копією цього входу.",
-    "G-18: зазначено used=ліміт+50 та властивість для від’ємного залишку до обмеження.",
-    "G-20: об’єднано дві старі перевірки; зауваження про позиційні аргументи вилучено, іменовані аргументи та самопосилальні ключі описано точно.",
-    "Історичні G-19 і G-20 не перенесені як окремі поточні функції: перший має споріднену властивість у G-17, другий не має окремого відповідника."
-  ],
-  "ambiguous_items": [
-    {
-      "id": "G-13",
-      "topic": "Новизна",
-      "resolution": "Попередній accepted збережено за вказівкою учасниці. Перекриття з M-05 і спірність новизни залишено в причині; це не підстава приписати їй новий rejected."
-    },
-    {
-      "id": "G-09",
-      "topic": "Умовні assert",
-      "resolution": "Accepted прямо надано учасницею; можливість успішного завершення без assert за хибного if записана як прогалина незмінної рубрики."
-    },
-    {
-      "id": "G-08",
-      "topic": "Перекриття baseline",
-      "resolution": "Accepted збережено; обґрунтування спирається на нове прямо перевірене поле spread_pct у класі within-limit, а не лише на інший тір."
-    }
-  ],
+  "additional_inputs_verification": "Root verified actual remote bytes at pinned source commit; capture ZIP retains the six original UI source hashes unchanged",
+  "source_zip_name": "l11-review-remediation-20261130-212117-5e8957.zip",
+  "raw_state_sha256": "b8cb95f72f7610528dd97351a4b49610e41ac38e9e6e4a794bef927c2e232f34",
+  "raw_evidence": "reports/new-round/remediation-20261130/review-state.json",
+  "catalog": "reports/new-round/remediation-20261130/catalog.json",
+  "participant_declaration": {
+    "acknowledged": true,
+    "utc": "2026-11-30T19:25:25.903708+00:00",
+    "assistance": "Асистент створив форму та пояснив порядок роботи.",
+    "text": "Participant authors the verdicts; this is a measured rereview after previously seen AI and mutation results."
+  },
+  "review_date": "2026-11-30",
+  "not_blind_to_prior_results": true,
   "records": [
     {
       "id": "G-01",
-      "name": "test_mid_rate_is_ratio_of_eur_rates",
-      "source": "def test_mid_rate_is_ratio_of_eur_rates():\n    expected = policy.RATES_TO_EUR[CUR_A] / policy.RATES_TO_EUR[CUR_B]\n    assert fx.mid_rate(CUR_A, CUR_B) == pytest.approx(expected)\n",
+      "function": "test_mid_rate_is_ratio_of_eur_rates",
       "verdict": "rejected",
       "criterion": "Оракул",
-      "reason": "Очікуване рахується з production-таблиці RATES_TO_EUR тією ж формулою, що в модулі: тест повторює реалізацію і не виявить помилку в самій таблиці. Незалежного літерала немає. CUR_A=EUR з курсом 1.0 додатково звужує перевірку формули.",
-      "action": "Відхиляю; повторно використовую R-01 з незалежним літералом для GBP→USD.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "historical_reused",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": null,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "reused_prior_work",
-      "rewrite_source": {
-        "id": "R-01",
-        "path": "tests/rewritten/test_fx_rewritten.py",
-        "function": "test_mid_rate_gbp_to_usd_matches_tariff_literal",
-        "historical_source_id": "G-01",
-        "new_writing_performed": false,
-        "current_transfer_human_minutes": null
-      },
-      "historical_records": [
-        {
-          "id": "G-01",
-          "verdict": "rejected",
-          "criterion": "Оракул",
-          "review_minutes": 4,
-          "rewrite_minutes": 5,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "reason_verbatim": "чікуване рахується з production-таблиці RATES_TO_EUR тією ж формулою, що в mid_rate; помилку в самій таблиці курсів тест не побачить, бо порівнює модуль із самим собоюю",
+      "action_code": "new",
+      "action_details_verbatim": "",
+      "action_display": "Написано окремий варіант у формі; текст збережено окремо, до tests/rewritten не внесено",
+      "reuse_id": "R-01",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 440.467458,
+      "review_minutes": 7.3411243,
+      "rewrite_seconds": 222.313877,
+      "rewrite_minutes": 3.705231283333333,
+      "rewrite_status": "written_human",
+      "review_saved_utc": "2026-11-30T19:32:46.377799+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-02",
-      "name": "test_mid_rate_same_currency_is_one",
-      "source": "def test_mid_rate_same_currency_is_one():\n    assert fx.mid_rate(CUR_A, CUR_A) == pytest.approx(1.0)\n",
+      "function": "test_mid_rate_same_currency_is_one",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Очікуване 1.0 для обміну валюти на себе записано літералом; цього класу немає у поточному baseline. Сліпий кут: CUR_A=EUR із курсом 1.0, тому перевірка може пропустити ігнорування одного з курсів.",
-      "action": "Залишаю; сліпий кут зазначено. ",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "historical_reused",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-02",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 3,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "criterion": "",
+      "reason_verbatim": "жоден крітерій не порушен",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 100.195412,
+      "review_minutes": 1.6699235333333333,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T19:38:27.348914+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": {
+        "date": "2026-11-30",
+        "source": "participant reply in chat after browser export",
+        "text_verbatim": "Якщо міняєш євро на євро, нічого не змінюється: 1 EUR = 1 EUR. Курс — це ділення одного курсу на інший, а число, поділене саме на себе, завжди дає 1.",
+        "additional_minutes": null,
+        "timing_note": "Not separately timed; no invented minutes added"
+      }
     },
     {
       "id": "G-03",
-      "name": "test_mid_rate_inverse_pair",
-      "source": "def test_mid_rate_inverse_pair():\n    assert fx.mid_rate(CUR_A, CUR_B) * fx.mid_rate(CUR_B, CUR_A) == pytest.approx(1.0)\n",
+      "function": "test_mid_rate_inverse_pair",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено (властивість, числовий оракул не застосовується)",
-      "reason": "Властивість A→B × B→A = 1 перевірена точним assertion. Вона може виявити несиметричні дефекти, зокрема доданий спред чи округлення лише в одному напрямку. Переставлений напрям курсу добуток не виявить. У поточному baseline прямої перевірки цієї властивості немає.",
-      "action": "Залишаю.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "historical_reused",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-03",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено (властивість, оракул не застосовується)",
-          "review_minutes": 4,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "criterion": "",
+      "reason_verbatim": "Тест порівнює модуль сам із собою, і для властивостей це нормально.",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 71.300936,
+      "review_minutes": 1.1883489333333332,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T19:39:46.640752+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": {
+        "date": "2026-11-30",
+        "source": "participant reply in chat after browser export",
+        "text_verbatim": "Наприклад, модуль множить курси замість того, щоб ділити. Тоді EUR→USD дасть 0.92, і USD→EUR теж 0.92. Добуток 0.92 × 0.92 = 0.85, а не 1, тож тест упаде. Інший приклад: спред додається лише в одному напрямку обміну.",
+        "additional_minutes": null,
+        "timing_note": "Not separately timed; no invented minutes added"
+      }
     },
     {
       "id": "G-04",
-      "name": "test_mid_rate_unknown_from_currency",
-      "source": "def test_mid_rate_unknown_from_currency():\n    with pytest.raises(ValueError, match=\"Unknown currency: XXX\"):\n        fx.mid_rate(\"XXX\", CUR_A)\n",
+      "function": "test_mid_rate_unknown_from_currency",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Конкретний ValueError і текст помилки з кодом XXX для невідомої вихідної валюти mid_rate. У поточному baseline такого класу входу немає.",
-      "action": "Залишаю.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "historical_reused",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-04",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 4,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "criterion": "",
+      "reason_verbatim": "Тест перевіряє точний текст помилки. Якщо текст колись перепишуть, тест упаде, хоча модуль працюватиме правильно. Це не причина відхиляти тест, але це можна записати як слабке місце.",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 88.249195,
+      "review_minutes": 1.4708199166666667,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T19:41:21.645176+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-05",
-      "name": "test_mid_rate_unknown_to_currency",
-      "source": "def test_mid_rate_unknown_to_currency():\n    with pytest.raises(ValueError, match=\"Unknown currency: YYY\"):\n        fx.mid_rate(CUR_A, \"YYY\")\n",
+      "function": "test_mid_rate_unknown_to_currency",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Конкретний ValueError і текст з YYY перевіряють невідому цільову валюту: іншу позицію аргументу та перевірку, яку не замінює G-04.",
-      "action": "Залишаю.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "historical_reused",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-05",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 2,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "criterion": "",
+      "reason_verbatim": "Невідома валюта на другому місці теж дає помилку «Unknown currency: YYY».\nG-04 перевіряв лише перше місце. Якщо модуль забуде перевірити друге,\nG-04 цього не помітить, а G-05 помітить. Тому тест потрібен.",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 320.560477,
+      "review_minutes": 5.342674616666667,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T19:46:46.726367+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-06",
-      "name": "test_quote_unknown_tier",
-      "source": "def test_quote_unknown_tier():\n    with pytest.raises(ValueError, match=\"Unknown tier\"):\n        fx.quote(100, CUR_A, CUR_B, \"no-such-tier\")\n",
+      "function": "test_quote_unknown_tier",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Конкретний ValueError із фрагментом Unknown tier для невідомого тіру quote; цей клас входу не перевіряють шість baseline-функцій.",
-      "action": "Залишаю.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "historical_reused",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-06",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 3,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "criterion": "",
+      "reason_verbatim": "Це новий випадок.\naction: прийнято як є",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 65.436119,
+      "review_minutes": 1.0906019833333334,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T19:47:57.269075+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-07",
-      "name": "test_quote_unknown_currency",
-      "source": "def test_quote_unknown_currency():\n    with pytest.raises(ValueError, match=\"Unknown currency\"):\n        fx.quote(100, \"XXX\", CUR_B, TIER)\n",
+      "function": "test_quote_unknown_currency",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Конкретний ValueError із фрагментом Unknown currency перевіряє відхилення невідомої валюти саме публічним quote. Поточний baseline не містить цього негативного сценарію. На відміну від G-04, викликається quote; конкретний код валюти в повідомленні не перевірено. Старе посилання F-08 належало іншому baseline і тут не використовується.",
-      "action": "Залишаю.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-07",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 3,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "criterion": "",
+      "reason_verbatim": "Тест перевіряє, що quote теж видає помилку на невідому валюту.\nG-04 перевіряв іншу функцію — mid_rate. Тому це новий випадок.\nСлабке місце: не перевіряє, яку саме валюту названо в помилці.",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 99.915471,
+      "review_minutes": 1.66525785,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T19:49:42.754025+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-08",
-      "name": "test_quote_within_allowance_has_no_spread",
-      "source": "def test_quote_within_allowance_has_no_spread():\n    amount = _amount_in(CUR_A, ALLOWANCE / 2)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER)\n    assert q.allowance_applied is True\n    assert q.spread_pct == 0.0\n    assert q.spread_amount == 0.0\n    assert q.final_amount == pytest.approx(q.gross_amount)\n    assert q.gross_amount == pytest.approx(amount * fx.mid_rate(CUR_A, CUR_B))\n",
+      "function": "test_quote_within_allowance_has_no_spread",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Головне правило нульового спреду в межах ліміту перевірено незалежними літералами 0.0. З M-01 є перекриття за spread_amount=0, але G-08 додатково прямо перевіряє поле spread_pct=0.0 для обміну в межах ліміту; такої перевірки поля у baseline немає. Заміна тіру сама собою не є обґрунтуванням новизни. final≈gross і gross≈amount×fx.mid_rate самопосилальні та не доводять правильного незалежного числового результату.",
-      "action": "Залишаю; перекриття і самопосилальні перевірки зазначено як сліпі кути.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-08",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 2,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "criterion": "",
+      "reason_verbatim": "Обмін у межах безкоштовного ліміту: спреду немає.",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 63.670127,
+      "review_minutes": 1.0611687833333334,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T19:50:49.938721+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-09",
-      "name": "test_quote_exactly_at_allowance_boundary_is_within",
-      "source": "def test_quote_exactly_at_allowance_boundary_is_within():\n    amount = _amount_in(CUR_A, ALLOWANCE)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER)\n    # допускаємо похибку float: сума рівно на межі має вважатися в ліміті\n    if policy.to_eur(amount, CUR_A) <= ALLOWANCE:\n        assert q.allowance_applied is True\n        assert q.spread_pct == 0.0\n",
+      "function": "test_quote_exactly_at_allowance_boundary_is_within",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Сума рівно на межі (500 EUR) без попереднього використання і сума, яка доходить до межі разом із уже використаним лімітом (900+100), — різні стани входу. Учасниця вважає їх окремими класами, тому «Новизну» не порушено. Очікування True та 0.0 конкретні, межа справжня. Прогалина рубрики: обидва assert усередині if; за хибної умови тест може пройти без перевірок. Зараз CUR_A=EUR, умова істинна. Обидва наведені сценарії зараз проходять ті самі гілки; відмінність стосується стану входу, а не твердження про різні фактичні гілки.",
-      "action": "Залишаю без зміни generated-коду; if зазначено як прогалину рубрики.",
-      "participant_confirmation": true,
-      "decision_origin": "explicit_current",
-      "reason_origin": "participant",
-      "record_status": "explicit_current_decision",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-10",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 5,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "Учасниця надала accepted та пояснення новизни; ChatGPT/Codex уточнив формулювання про стан входу й структурував запис."
+      "criterion": "",
+      "reason_verbatim": "Обмін рівно на суму ліміту ",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "Обидва assert стоять усередині if. Якщо умова колись стане хибною,\nтест пройде, нічого не перевіривши. Зараз умова істинна (500 ≤ 500),\nтому перевірки виконуються. У рубриці немає критерію для такого випадку.",
+      "blind_spot_verbatim": "",
+      "review_seconds": 151.357671,
+      "review_minutes": 2.52262785,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T19:53:25.018218+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-10",
-      "name": "test_quote_zero_amount",
-      "source": "def test_quote_zero_amount():\n    q = fx.quote(0, CUR_A, CUR_B, TIER)\n    assert q.allowance_applied is True\n    assert q.gross_amount == 0\n    assert q.final_amount == 0\n",
+      "function": "test_quote_zero_amount",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Нульова сума є окремим класом входу, якого немає у поточному baseline. Очікування allowance_applied=True, gross_amount=0 і final_amount=0 — конкретні літерали. Це технічне пояснення сформульовано за допомогою AI; учасниця прямо підтвердила accepted і рішення не переписувати.",
-      "action": "Залишаю без змін, не переписую.",
-      "participant_confirmation": true,
-      "decision_origin": "explicit_current",
-      "reason_origin": "ai_adapted",
-      "record_status": "explicit_current_decision",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [],
-      "additional_assistance": "Учасниця надала accepted і рішення не переписувати; технічне пояснення сформульовано ChatGPT/Codex."
+      "criterion": "",
+      "reason_verbatim": "Обмін нуля: сума 0, результат 0, ліміт не порушено.Усі очікування — готові числа (True, 0, 0).",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 55.75823,
+      "review_minutes": 0.9293038333333333,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T19:54:26.996907+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-11",
-      "name": "test_quote_fields_echo_inputs",
-      "source": "def test_quote_fields_echo_inputs():\n    q = fx.quote(10, CUR_A, CUR_B, TIER, allowance_used_eur=1.5)\n    assert q.from_currency == CUR_A\n    assert q.to_currency == CUR_B\n    assert q.amount == 10\n    assert q.tier == TIER\n    assert q.allowance_total_eur == ALLOWANCE\n    assert q.allowance_used_before_eur == 1.5\n    assert q.mid_rate == pytest.approx(fx.mid_rate(CUR_A, CUR_B))\n",
+      "function": "test_quote_fields_echo_inputs",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Правило повернення вхідних полів перевірено проти даних тесту: from_currency, to_currency, amount=10, tier і allowance_used_before_eur=1.5. Baseline не перевіряє ці віддзеркалені поля, тому вони додають новизну. Порівняння allowance_total_eur з ALLOWANCE і mid_rate з fx.mid_rate самопосилальні; вони не є незалежними очікуваннями, але не скасовують головні перевірки вхідних полів.",
-      "action": "Залишаю; самопосилальні додаткові перевірки зазначено як сліпий кут.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-09",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 4,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "criterion": "",
+      "reason_verbatim": "Тест передає валюти, суму 10, тір і ліміт 1.5 і перевіряє,\nщо в результаті стоять ті самі значення.\nТаких перевірок у мене ще не було, тому тест потрібен.",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "allowance_total_eur порівнюється з константою з policy, а mid_rate — з самим модулем. Ці два рядки нічого не доводять.",
+      "review_seconds": 213.727845,
+      "review_minutes": 3.56213075,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T19:58:04.018983+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-12",
-      "name": "test_quote_over_allowance_charges_tier_spread",
-      "source": "def test_quote_over_allowance_charges_tier_spread():\n    amount = _amount_in(CUR_A, ALLOWANCE * 2 + 100)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER)\n    assert q.allowance_applied is False\n    assert q.spread_pct == policy.FX_SPREAD_PCT[TIER]\n    assert q.spread_amount == pytest.approx(q.gross_amount * q.spread_pct / 100)\n    assert q.final_amount == pytest.approx(q.gross_amount - q.spread_amount)\n",
+      "function": "test_quote_over_allowance_charges_tier_spread",
       "verdict": "rejected",
       "criterion": "Оракул",
-      "reason": "Головне правило спреду тіру перевіряється production-константою FX_SPREAD_PCT[TIER], а суми обчислено з q.gross_amount та інших полів того самого результату. Помилку тарифу в таблиці тест не побачить. За порядком рубрики першим лишається «Оракул», навіть коли сценарій перекривається з M-02.",
-      "action": "Відхиляю без нового переписування: незалежну перевірку tier1 понад ліміт уже містить M-02. Попереднє R-02 збережено в tests/rewritten як історично повторно використаний матеріал.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-11",
-          "verdict": "rejected",
-          "criterion": "Оракул",
-          "review_minutes": 5,
-          "rewrite_minutes": 6,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "reason_verbatim": "Головне правило (спред тіру понад ліміт) звіряється з policy.FX_SPREAD_PCT, тобто з таблицею самого модуля. Якщо в таблиці буде помилка, тест її не помітить. Суми теж рахуються з полів того самого результату.",
+      "action_code": "exclude",
+      "action_details_verbatim": "",
+      "action_display": "Виключити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 129.703382,
+      "review_minutes": 2.1617230333333333,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T20:00:16.921467+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-13",
-      "name": "test_quote_used_allowance_pushes_over_limit",
-      "source": "def test_quote_used_allowance_pushes_over_limit():\n    amount = _amount_in(CUR_A, 10)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER, allowance_used_eur=ALLOWANCE)\n    assert q.allowance_applied is False\n    assert q.spread_pct == policy.FX_SPREAD_PCT[TIER]\n",
-      "verdict": "accepted",
-      "criterion": "Порушень не виявлено; неоднозначність трактування новизни зазначено окремо",
-      "reason": "Повністю використаний ліміт і наступний позитивний обмін перевіряються головним незалежним літералом allowance_applied=False. Посилання на ALLOWANCE вибирає вхід; додаткова звірка spread_pct з policy є слабшим місцем. Збережено попередній accepted за вказівкою учасниці повторно використати її вже перевірені відповіді. Застереження щодо новизни: M-05 уже перевіряє вичерпаний ліміт, позитивний наступний обмін і те саме поле False на tier2; сама заміна тіру не доводить нового класу. Тому трактування новизни лишається спірним; AI не підмінив її попередній вердикт новим rejected.",
-      "action": "Залишаю за попереднім рішенням учасниці; перекриття з M-05 зафіксовано прозоро, без нового переписування.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-15",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 2,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "function": "test_quote_used_allowance_pushes_over_limit",
+      "verdict": "rejected",
+      "criterion": "Новизна",
+      "reason_verbatim": "Ліміт уже вичерпано, наступний обмін → allowance_applied=False.",
+      "action_code": "exclude",
+      "action_details_verbatim": "",
+      "action_display": "Виключити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 133.589226,
+      "review_minutes": 2.2264871,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T20:02:34.626836+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": {
+        "date": "2026-11-30",
+        "source": "participant reply in chat after browser export",
+        "text_verbatim": "M-05, test_tier2_allowance_used_up_next_exchange_is_charged. Там ліміт tier2 (1000 EUR) уже вичерпано, наступний обмін на 100 EUR платний, і allowance_applied=False.",
+        "additional_minutes": null,
+        "timing_note": "Not separately timed; no invented minutes added"
+      }
     },
     {
       "id": "G-14",
-      "name": "test_quote_spread_override_applies_when_over_limit",
-      "source": "def test_quote_spread_override_applies_when_over_limit():\n    amount = _amount_in(CUR_A, ALLOWANCE + 100)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER, spread_pct_override=2.5)\n    assert q.spread_pct == 2.5\n    assert q.spread_amount == pytest.approx(q.gross_amount * 0.025)\n",
+      "function": "test_quote_spread_override_applies_when_over_limit",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Головне правило override перевірене spread_pct=2.5: це вхідне значення тесту, а не production-константа. Baseline не передає override. Додатковий spread_amount обчислено від q.gross_amount, тому незалежно правильність суми він не доводить.",
-      "action": "Залишаю; залежну додаткову числову перевірку зазначено як сліпий кут.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-12",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 3,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "criterion": "",
+      "reason_verbatim": "Понад ліміт діє ручний спред (override): передали 2.5 і отримали spread_pct=2.5.Очікування — те, що тест сам передав, а не таблиця модуля.",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "spread_amount рахується від gross_amount самого  модуля, тож правильну суму не доводить.",
+      "review_seconds": 238.752991,
+      "review_minutes": 3.979216516666667,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T20:06:40.578261+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-15",
-      "name": "test_quote_spread_override_ignored_within_limit",
-      "source": "def test_quote_spread_override_ignored_within_limit():\n    amount = _amount_in(CUR_A, ALLOWANCE / 2)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER, spread_pct_override=5.0)\n    assert q.spread_pct == 0.0\n    assert q.spread_amount == 0.0\n",
+      "function": "test_quote_spread_override_ignored_within_limit",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Нова комбінація — ненульовий override при сумі в межах ліміту. Незалежні очікування spread_pct=0.0 і spread_amount=0.0 перевіряють пріоритет безкоштовного ліміту над override.",
-      "action": "Залишаю.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-14",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 4,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "criterion": "",
+      "reason_verbatim": "У межах ліміту ручний спред не діє: передали override 5.0,  а спреду все одно немає (spread_pct=0.0, spread_amount=0.0).",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "тест не перевіряє allowance_applied=True.",
+      "review_seconds": 89.509492,
+      "review_minutes": 1.4918248666666667,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T20:08:13.461010+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-16",
-      "name": "test_quote_spread_override_zero_is_respected",
-      "source": "def test_quote_spread_override_zero_is_respected():\n    amount = _amount_in(CUR_A, ALLOWANCE + 100)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER, spread_pct_override=0.0)\n    assert q.spread_pct == 0.0\n    assert q.final_amount == pytest.approx(q.gross_amount)\n",
+      "function": "test_quote_spread_override_zero_is_respected",
       "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Нульовий override — окремий клас: spread_pct=0.0 ловить типову помилку override or tier_pct, коли нуль трактують як відсутнє значення. Незалежний нульовий літерал тут один; другий assertion final≈gross є додатковою властивістю, а не другим очікуванням 0.0.",
-      "action": "Залишаю.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
-        {
-          "id": "G-13",
-          "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 5,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
-        }
-      ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "criterion": "",
+      "reason_verbatim": "Тест перевіряє, що ручний спред 0 справді дає 0, а не підміняється звичайним спредом тіру; G-14 такої помилки не помітить.",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "Другий assert (final≈gross) порівнює модуль сам із собою, тож помилку в gross_amount він не помітить.",
+      "review_seconds": 121.825877,
+      "review_minutes": 2.0304312833333333,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T20:10:18.700746+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
     },
     {
       "id": "G-17",
-      "name": "test_partial_allowance_charges_only_excess",
-      "source": "def test_partial_allowance_charges_only_excess():\n    used = ALLOWANCE / 2\n    remaining = ALLOWANCE - used\n    amount_eur = remaining + 100\n    amount = _amount_in(CUR_A, amount_eur)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER, allowance_used_eur=used,\n                 partial_allowance=True, spread_pct_override=1.0)\n    assert q.allowance_applied is False\n    real_eur = policy.to_eur(amount, CUR_A)\n    share = (real_eur - remaining) / real_eur\n    assert q.spread_amount == pytest.approx(q.gross_amount * share * 0.01)\n    # частковий спред менший за повний\n    full = fx.quote(amount, CUR_A, CUR_B, TIER, allowance_used_eur=used,\n                    spread_pct_override=1.0)\n    assert q.spread_amount < full.spread_amount\n",
+      "function": "test_partial_allowance_charges_only_excess",
       "verdict": "rejected",
       "criterion": "Оракул",
-      "reason": "Відсоток override=1.0 тепер задано літералом, але головний очікуваний spread усе одно рахується з q.gross_amount і частки, обчисленої через policy.to_eur. Для поточного tier1 used=250, remaining=250, amount_eur=350. Очікування повторює числову логіку модуля замість незалежного готового числа. Додаткова нерівність partial.spread_amount<full.spread_amount є коректною властивістю, але не виправляє оракул головної числової перевірки. Старе пояснення про FX_SPREAD_PCT і половину не переноситься.",
-      "action": "Відхиляю; повторно використовую R-05 як споріднену незалежну перевірку правила часткового спреду. Вона має інші параметри: used=450, amount=100 і default 1.5%; не називаю її точною копією поточного сценарію override=1.0.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": null,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "reused_prior_work",
-      "rewrite_source": {
-        "id": "R-05",
-        "path": "tests/rewritten/test_fx_rewritten.py",
-        "function": "test_partial_allowance_tier1_charges_spread_only_on_excess_half",
-        "historical_source_id": "G-16",
-        "new_writing_performed": false,
-        "current_transfer_human_minutes": null
-      },
-      "historical_records": [
+      "reason_verbatim": "Тест рахує очікуване тією ж формулою, що й модуль, тому помилки в розрахунку не помітить.\naction: Беру готовий R-05: там те саме правило перевірено готовим числом.",
+      "action_code": "reuse",
+      "action_details_verbatim": "",
+      "action_display": "Використати наявний варіант R-05; нового написання не було",
+      "reuse_id": "R-05",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 121.698487,
+      "review_minutes": 2.0283081166666665,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "reused_existing",
+      "review_saved_utc": "2026-11-30T20:12:23.079957+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
+    },
+    {
+      "id": "G-18",
+      "function": "test_partial_allowance_fully_exhausted_equals_full_spread",
+      "verdict": "accepted",
+      "criterion": "",
+      "reason_verbatim": "Якщо ліміт уже вичерпано, частковий режим має рахувати спред так само, як звичайний. Тест це перевіряє.",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 82.81246,
+      "review_minutes": 1.3802076666666667,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T20:13:49.173801+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
+    },
+    {
+      "id": "G-19",
+      "function": "test_partial_allowance_flag_irrelevant_within_limit",
+      "verdict": "accepted",
+      "criterion": "",
+      "reason_verbatim": "Якщо сума в межах ліміту, частковий режим теж не бере спреду. Тест це перевіряє, а такого випадку ще не було.",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 53.065947,
+      "review_minutes": 0.88443245,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T20:14:44.953150+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
+    },
+    {
+      "id": "G-20",
+      "function": "test_as_dict_rounds_floats_and_keeps_other_types",
+      "verdict": "accepted",
+      "criterion": "",
+      "reason_verbatim": "Тест перевіряє, що as_dict округлює числа до 6 знаків, а текст і True лишає як є. Очікування — готові числа, а as_dict ще ніхто не перевіряв.",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 126.538397,
+      "review_minutes": 2.1089732833333334,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T20:16:57.646098+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
+    },
+    {
+      "id": "G-21",
+      "function": "test_transfer_fee_unknown_type",
+      "verdict": "accepted",
+      "criterion": "",
+      "reason_verbatim": "евідомий тип переказу дає помилку ValueError «Unknown transfer type». Функцію transfer_fee ще ніхто не перевіряв, тому це новий випадок.",
+      "action_code": "keep",
+      "action_details_verbatim": "",
+      "action_display": "Залишити початковий тест",
+      "reuse_id": "",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 30.222702,
+      "review_minutes": 0.5037117,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "not_written",
+      "review_saved_utc": "2026-11-30T20:17:30.935487+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
+    },
+    {
+      "id": "G-22",
+      "function": "test_transfer_fee_formula",
+      "verdict": "rejected",
+      "criterion": "Оракул",
+      "reason_verbatim": "Комісії тест бере з таблиці самого модуля і рахує тією ж формулою, тому помилки в таблиці не помітить.",
+      "action_code": "reuse",
+      "action_details_verbatim": "",
+      "action_display": "Використати наявний варіант R-03; нового написання не було",
+      "reuse_id": "R-03",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 90.587673,
+      "review_minutes": 1.50979455,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "reused_existing",
+      "review_saved_utc": "2026-11-30T20:19:07.237365+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
+    },
+    {
+      "id": "G-23",
+      "function": "test_transfer_fee_zero_amount_is_flat_only",
+      "verdict": "rejected",
+      "criterion": "Оракул",
+      "reason_verbatim": "Очікувану комісію тест бере з таблиці самого модуля. До того ж перший тип — internal, де комісія 0, тож 0 = 0 нічого не перевіряє.",
+      "action_code": "reuse",
+      "action_details_verbatim": "",
+      "action_display": "Використати наявний варіант R-04; нового написання не було",
+      "reuse_id": "R-04",
+      "assistance_verbatim": "Асистент створив форму та пояснив порядок роботи.",
+      "rubric_gap_verbatim": "",
+      "blind_spot_verbatim": "",
+      "review_seconds": 82.311507,
+      "review_minutes": 1.37185845,
+      "rewrite_seconds": 0.0,
+      "rewrite_minutes": 0.0,
+      "rewrite_status": "reused_existing",
+      "review_saved_utc": "2026-11-30T20:20:35.389585+00:00",
+      "attempts": 1,
+      "unknown_intervals": 0,
+      "origin": "fresh_participant_browser_review",
+      "participant_chat_clarification": null
+    }
+  ],
+  "summary": {
+    "functions": 23,
+    "pytest_cases": 26,
+    "accepted": 17,
+    "rejected": 6,
+    "accepted_ids": [
+      "G-02",
+      "G-03",
+      "G-04",
+      "G-05",
+      "G-06",
+      "G-07",
+      "G-08",
+      "G-09",
+      "G-10",
+      "G-11",
+      "G-14",
+      "G-15",
+      "G-16",
+      "G-18",
+      "G-19",
+      "G-20",
+      "G-21"
+    ],
+    "rejected_ids": [
+      "G-01",
+      "G-12",
+      "G-13",
+      "G-17",
+      "G-22",
+      "G-23"
+    ],
+    "rejection_criteria": {
+      "Оракул": 5,
+      "Новизна": 1
+    },
+    "rejection_percent": 26.08695652173913,
+    "review_seconds": 2971.257082,
+    "rewrite_seconds": 222.313877,
+    "review_minutes": 49.520951366666665,
+    "rewrite_minutes": 3.705231283333333,
+    "generated_human_measured_minutes": 53.22618265,
+    "baseline_wall_minutes": 43.63303158283234,
+    "both_sets_measured_minutes": 96.85921423283234,
+    "reviews_complete": true,
+    "cost_complete_for_captured_review_and_rewrite": true,
+    "unknown_review_intervals": 0,
+    "unknown_rewrite_intervals": 0,
+    "machine_generation_cli_minutes": 0.5818333333333333,
+    "machine_generation_wall_minutes": 0.5994965958333334,
+    "machine_api_equivalent_usd": 0.1379285,
+    "incremental_billed_usd": null
+  },
+  "time_policy": "All actual measured current attempts only; historical88/27 excluded. Prompt preparation/report editing were not separately timed and are outside the measured-stage subtotal.",
+  "presentation_policy": "Participant decisions and text remain verbatim; line wrapping and table escaping are editorial only. Any analyst observations must remain separate from participant reasons.",
+  "pilot_comparison": [
+    {
+      "current_id": "G-01",
+      "function": "test_mid_rate_is_ratio_of_eur_rates",
+      "historical": [
+        {
+          "id": "G-01",
+          "verdict": "rejected",
+          "criterion": "Оракул"
+        }
+      ],
+      "current_verdict": "rejected",
+      "current_criterion": "Оракул",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-02",
+      "function": "test_mid_rate_same_currency_is_one",
+      "historical": [
+        {
+          "id": "G-02",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено"
+        }
+      ],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-03",
+      "function": "test_mid_rate_inverse_pair",
+      "historical": [
+        {
+          "id": "G-03",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено (властивість, оракул не застосовується)"
+        }
+      ],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-04",
+      "function": "test_mid_rate_unknown_from_currency",
+      "historical": [
+        {
+          "id": "G-04",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено"
+        }
+      ],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-05",
+      "function": "test_mid_rate_unknown_to_currency",
+      "historical": [
+        {
+          "id": "G-05",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено"
+        }
+      ],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-06",
+      "function": "test_quote_unknown_tier",
+      "historical": [
+        {
+          "id": "G-06",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено"
+        }
+      ],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-07",
+      "function": "test_quote_unknown_currency",
+      "historical": [
+        {
+          "id": "G-07",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено"
+        }
+      ],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-08",
+      "function": "test_quote_within_allowance_has_no_spread",
+      "historical": [
+        {
+          "id": "G-08",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено"
+        }
+      ],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-09",
+      "function": "test_quote_exactly_at_allowance_boundary_is_within",
+      "historical": [
+        {
+          "id": "G-10",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено"
+        }
+      ],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-10",
+      "function": "test_quote_zero_amount",
+      "historical": [],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "no_direct_analog",
+      "description": "Прямого аналога немає"
+    },
+    {
+      "current_id": "G-11",
+      "function": "test_quote_fields_echo_inputs",
+      "historical": [
+        {
+          "id": "G-09",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено"
+        }
+      ],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-12",
+      "function": "test_quote_over_allowance_charges_tier_spread",
+      "historical": [
+        {
+          "id": "G-11",
+          "verdict": "rejected",
+          "criterion": "Оракул"
+        }
+      ],
+      "current_verdict": "rejected",
+      "current_criterion": "Оракул",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-13",
+      "function": "test_quote_used_allowance_pushes_over_limit",
+      "historical": [
+        {
+          "id": "G-15",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено"
+        }
+      ],
+      "current_verdict": "rejected",
+      "current_criterion": "Новизна",
+      "relation": "changed_verdict",
+      "description": "Вердикт змінився"
+    },
+    {
+      "current_id": "G-14",
+      "function": "test_quote_spread_override_applies_when_over_limit",
+      "historical": [
+        {
+          "id": "G-12",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено"
+        }
+      ],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-15",
+      "function": "test_quote_spread_override_ignored_within_limit",
+      "historical": [
+        {
+          "id": "G-14",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено"
+        }
+      ],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-16",
+      "function": "test_quote_spread_override_zero_is_respected",
+      "historical": [
+        {
+          "id": "G-13",
+          "verdict": "accepted",
+          "criterion": "Порушень не виявлено"
+        }
+      ],
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
+    },
+    {
+      "current_id": "G-17",
+      "function": "test_partial_allowance_charges_only_excess",
+      "historical": [
         {
           "id": "G-16",
           "verdict": "rejected",
-          "criterion": "Оракул",
-          "review_minutes": 4,
-          "rewrite_minutes": 5,
-          "time_policy": "Historical only; not current review or rewrite effort."
+          "criterion": "Оракул"
         },
         {
           "id": "G-19",
           "verdict": "rejected",
-          "criterion": "Новизна",
-          "review_minutes": 2,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
+          "criterion": "Новизна"
         }
       ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "current_verdict": "rejected",
+      "current_criterion": "Оракул",
+      "relation": "composite",
+      "description": "Об’єднаний сценарій; не порівнюємо як один старий запис"
     },
     {
-      "id": "G-18",
-      "name": "test_partial_allowance_fully_exhausted_equals_full_spread",
-      "source": "def test_partial_allowance_fully_exhausted_equals_full_spread():\n    amount = _amount_in(CUR_A, 100)\n    kwargs = dict(allowance_used_eur=ALLOWANCE + 50, spread_pct_override=1.0)\n    partial = fx.quote(amount, CUR_A, CUR_B, TIER, partial_allowance=True, **kwargs)\n    full = fx.quote(amount, CUR_A, CUR_B, TIER, **kwargs)\n    assert partial.spread_amount == pytest.approx(full.spread_amount)\n",
-      "verdict": "accepted",
-      "criterion": "Порушень не виявлено (властивість, числовий оракул не застосовується)",
-      "reason": "При allowance_used_eur=ALLOWANCE+50 залишок ліміту від’ємний до обмеження нулем. Властивість partial.spread_amount≈full.spread_amount перевіряє, що після вичерпання ліміту частковий режим не завищує списання через від’ємний залишок. Це сильніше за вхід рівно на ліміті. Сліпий кут: обидва режими можуть мати спільну помилку.",
-      "action": "Залишаю; спільний дефект двох режимів зазначено як сліпий кут.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
+      "current_id": "G-18",
+      "function": "test_partial_allowance_fully_exhausted_equals_full_spread",
+      "historical": [
         {
           "id": "G-17",
           "verdict": "accepted",
-          "criterion": "Порушень не виявлено (властивість, оракул не застосовується)",
-          "review_minutes": 2,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
+          "criterion": "Порушень не виявлено (властивість, оракул не застосовується)"
         }
       ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
     },
     {
-      "id": "G-19",
-      "name": "test_partial_allowance_flag_irrelevant_within_limit",
-      "source": "def test_partial_allowance_flag_irrelevant_within_limit():\n    amount = _amount_in(CUR_A, ALLOWANCE / 4)\n    q = fx.quote(amount, CUR_A, CUR_B, TIER, partial_allowance=True)\n    assert q.allowance_applied is True\n    assert q.spread_amount == 0.0\n",
-      "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Новий щодо baseline і звичайного режиму прапорець partial_allowance=True за достатнього ліміту. Незалежні True та 0.0 перевіряють, що часткова гілка не списує спред усередині ліміту.",
-      "action": "Залишаю.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
+      "current_id": "G-19",
+      "function": "test_partial_allowance_flag_irrelevant_within_limit",
+      "historical": [
         {
           "id": "G-18",
           "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 3,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
+          "criterion": "Порушень не виявлено"
         }
       ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
     },
     {
-      "id": "G-20",
-      "name": "test_as_dict_rounds_floats_and_keeps_other_types",
-      "source": "def test_as_dict_rounds_floats_and_keeps_other_types():\n    q = fx.FxQuote(\n        from_currency=\"A\", to_currency=\"B\", amount=1.123456789,\n        mid_rate=0.1234567891, tier=\"t\", spread_pct=0.0,\n        allowance_total_eur=1.0, allowance_used_before_eur=0.0,\n        allowance_applied=True, gross_amount=1.0, spread_amount=0.0,\n        final_amount=1.0)\n    d = q.as_dict()\n    assert d[\"amount\"] == 1.123457\n    assert d[\"mid_rate\"] == 0.123457\n    assert d[\"allowance_applied\"] is True\n    assert d[\"from_currency\"] == \"A\"\n    assert set(d) == set(q.__dataclass_fields__)\n",
-      "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Тест поєднує два попередні записи: літерали 1.123456789→1.123457 і 0.1234567891→0.123457 відрізняють округлення від відкидання; рядок і bool зберігаються. Аргументи FxQuote тепер іменовані, тому старе зауваження про 12 позиційних аргументів прибрано. Сліпий кут: набір ключів звіряється з __dataclass_fields__, і спільне видалення поля така самопосилальна перевірка може не виявити.",
-      "action": "Залишаю; об’єднаний запис покриває округлення й типи, самопосилальні ключі зазначено як сліпий кут.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
+      "current_id": "G-20",
+      "function": "test_as_dict_rounds_floats_and_keeps_other_types",
+      "historical": [
         {
           "id": "G-21",
           "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 4,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
+          "criterion": "Порушень не виявлено"
         },
         {
           "id": "G-22",
           "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 4,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
+          "criterion": "Порушень не виявлено"
         }
       ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "composite",
+      "description": "Об’єднаний сценарій; не порівнюємо як один старий запис"
     },
     {
-      "id": "G-21",
-      "name": "test_transfer_fee_unknown_type",
-      "source": "def test_transfer_fee_unknown_type():\n    with pytest.raises(ValueError, match=\"Unknown transfer type\"):\n        fx.transfer_fee(100, \"no-such-type\")\n",
-      "verdict": "accepted",
-      "criterion": "Порушень не виявлено",
-      "reason": "Конкретний ValueError з повідомленням Unknown transfer type для невідомого типу переказу. У поточному baseline transfer_fee не перевіряється; це новий негативний клас.",
-      "action": "Залишаю.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": 0,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "no_new_rewrite",
-      "rewrite_source": null,
-      "historical_records": [
+      "current_id": "G-21",
+      "function": "test_transfer_fee_unknown_type",
+      "historical": [
         {
           "id": "G-25",
           "verdict": "accepted",
-          "criterion": "Порушень не виявлено",
-          "review_minutes": 3,
-          "rewrite_minutes": 0,
-          "time_policy": "Historical only; not current review or rewrite effort."
+          "criterion": "Порушень не виявлено"
         }
       ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "current_verdict": "accepted",
+      "current_criterion": "",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
     },
     {
-      "id": "G-22",
-      "name": "test_transfer_fee_formula",
-      "source": "@pytest.mark.parametrize(\"ttype\", list(policy.TRANSFER_FEES))\ndef test_transfer_fee_formula(ttype):\n    flat, pct = policy.TRANSFER_FEES[ttype]\n    res = fx.transfer_fee(250.0, ttype)\n    assert res[\"transfer_type\"] == ttype\n    assert res[\"amount_eur\"] == 250.0\n    assert res[\"flat_fee_eur\"] == flat\n    assert res[\"percent_fee\"] == pct\n    assert res[\"total_fee_eur\"] == round(flat + 250.0 * pct / 100.0, 2)\n",
-      "verdict": "rejected",
-      "criterion": "Оракул",
-      "reason": "flat, pct та очікуваний total беруться з production-таблиці TRANSFER_FEES і повторюють формулу модуля. Тарифну помилку в самій таблиці тест не виявить. Параметризація дає чотири випадки, але один запис журналу.",
-      "action": "Відхиляю; повторно використовую R-03 із незалежними літералами для чотирьох типів переказу.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": null,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "reused_prior_work",
-      "rewrite_source": {
-        "id": "R-03",
-        "path": "tests/rewritten/test_fx_rewritten.py",
-        "function": "test_transfer_fee_for_250_eur_matches_tariff",
-        "historical_source_id": "G-23",
-        "new_writing_performed": false,
-        "current_transfer_human_minutes": null
-      },
-      "historical_records": [
+      "current_id": "G-22",
+      "function": "test_transfer_fee_formula",
+      "historical": [
         {
           "id": "G-23",
           "verdict": "rejected",
-          "criterion": "Оракул",
-          "review_minutes": 4,
-          "rewrite_minutes": 8,
-          "time_policy": "Historical only; not current review or rewrite effort."
+          "criterion": "Оракул"
         }
       ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "current_verdict": "rejected",
+      "current_criterion": "Оракул",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
     },
     {
-      "id": "G-23",
-      "name": "test_transfer_fee_zero_amount_is_flat_only",
-      "source": "def test_transfer_fee_zero_amount_is_flat_only():\n    ttype = next(iter(policy.TRANSFER_FEES))\n    flat, _ = policy.TRANSFER_FEES[ttype]\n    assert fx.transfer_fee(0, ttype)[\"total_fee_eur\"] == round(flat, 2)\n",
-      "verdict": "rejected",
-      "criterion": "Оракул",
-      "reason": "Очікуване round(flat,2) узято з production-таблиці. next(iter(...)) на поточних даних дає internal, де fixed і percent дорівнюють 0; такий вхід не відрізняє лише фіксовану частину від відсутньої комісії.",
-      "action": "Відхиляю; повторно використовую R-04: нульова сума swift дає незалежний літерал 15.00, де тариф має обидві частини.",
-      "participant_confirmation": false,
-      "decision_origin": "historical_reused",
-      "reason_origin": "ai_adapted",
-      "record_status": "reused_at_participant_direction",
-      "review_minutes": null,
-      "rewrite_minutes": null,
-      "review_time_status": "not_reported_for_current_reuse",
-      "rewrite_status": "reused_prior_work",
-      "rewrite_source": {
-        "id": "R-04",
-        "path": "tests/rewritten/test_fx_rewritten.py",
-        "function": "test_transfer_fee_zero_amount_swift_charges_only_flat_part",
-        "historical_source_id": "G-24",
-        "new_writing_performed": false,
-        "current_transfer_human_minutes": null
-      },
-      "historical_records": [
+      "current_id": "G-23",
+      "function": "test_transfer_fee_zero_amount_is_flat_only",
+      "historical": [
         {
           "id": "G-24",
           "verdict": "rejected",
-          "criterion": "Оракул",
-          "review_minutes": 4,
-          "rewrite_minutes": 3,
-          "time_policy": "Historical only; not current review or rewrite effort."
+          "criterion": "Оракул"
         }
       ],
-      "additional_assistance": "ChatGPT/Codex зіставив код і структурував пояснення; попередній вердикт збережено за вказівкою учасниці повторно використати вже надані й перевірені відповіді."
+      "current_verdict": "rejected",
+      "current_criterion": "Оракул",
+      "relation": "same_verdict",
+      "description": "Вердикт збігся; перегляд і час нові"
     }
   ],
-  "current_explicit_decision_ids": [
-    "G-09",
-    "G-10"
-  ],
-  "reused_record_count": 21,
-  "time_accounting_complete": false,
-  "provenance_policy": "Два нові рішення надані прямо в цьому обговоренні; решта вердиктів повторно використана з її попереднього журналу за її вказівкою. AI оновив технічні пояснення для поточного коду. Це не 23 нові незалежні людські рішення."
+  "supersedes": {
+    "previous_report_status": "21 transferred verdicts and2 explicit confirmations",
+    "historical_records_retained": true
+  },
+  "new_written_code": {
+    "id": "G-01",
+    "path": "reports/new-round/remediation-20261130/G-01-written-variant.txt",
+    "execution": "Isolated assistant Linux host check: 1passed; temporary harness adds pytest/fx imports. Not nativeMac/Docker and not a fullset/mutation rerun.",
+    "check_receipt": "reports/new-round/remediation-20261130/captured-g01-host-check.json"
+  }
 }

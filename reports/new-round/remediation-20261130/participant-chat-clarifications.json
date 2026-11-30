@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-30",
+  "source": "participant chat replies after browser export",
+  "time_measured": false,
+  "verdict_changes": false,
+  "records": [
+    {
+      "id": "G-02",
+      "text_verbatim": "Якщо міняєш євро на євро, нічого не змінюється: 1 EUR = 1 EUR. Курс — це ділення одного курсу на інший, а число, поділене саме на себе, завжди дає 1."
+    },
+    {
+      "id": "G-03",
+      "text_verbatim": "Наприклад, модуль множить курси замість того, щоб ділити. Тоді EUR→USD дасть 0.92, і USD→EUR теж 0.92. Добуток 0.92 × 0.92 = 0.85, а не 1, тож тест упаде. Інший приклад: спред додається лише в одному напрямку обміну."
+    },
+    {
+      "id": "G-13",
+      "text_verbatim": "M-05, test_tier2_allowance_used_up_next_exchange_is_charged. Там ліміт tier2 (1000 EUR) уже вичерпано, наступний обмін на 100 EUR платний, і allowance_applied=False."
+    }
+  ]
+}
